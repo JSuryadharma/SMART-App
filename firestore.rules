@@ -1,0 +1,48 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Admins are listed in the "admins" collection, one document per Google
+    // account with the email address as its id. Add them in the Firebase console.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    match /admins/{email} {
+      allow get: if request.auth != null && request.auth.token.email == email;
+    }
+
+    match /catalog/main {
+      allow get: if true;
+      allow write: if isAdmin();
+    }
+
+    match /sops/{sopId} {
+      allow get: if true;
+      allow write: if isAdmin();
+    }
+
+    // Volunteers do not sign in, so anyone with the link can tick items and
+    // move the timeline. They can only do that for an SOP that exists, and only
+    // in the shape the app writes.
+    match /runs/{runId} {
+      function isRun() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['slotId', 'done'])
+          && data.get('slotId', '') is string
+          && data.get('slotId', '').size() <= 64
+          && data.get('done', {}) is map
+          && data.get('done', {}).size() <= 2000;
+      }
+      function sopExists() {
+        return runId.matches('^[a-z0-9-]+__[a-z0-9-]+__[0-9]{4}-W[0-9]{2}$')
+          && exists(/databases/$(database)/documents/sops/$(runId.split('__')[0] + '__' + runId.split('__')[1]));
+      }
+      allow get: if true;
+      allow create: if isRun() && sopExists();
+      allow update: if isRun();
+    }
+  }
+}
