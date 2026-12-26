@@ -1,32 +1,38 @@
 rules_version = '2';
 
+// The app has no login, so anyone who reaches it can read and change the data.
+// These rules only make sure that what is written has the shape the app uses,
+// and that nothing can be deleted outright.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Admins are listed in the "admins" collection, one document per Google
-    // account with the email address as its id. Add them in the Firebase console.
-    function isAdmin() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
-    }
-
-    match /admins/{email} {
-      allow get: if request.auth != null && request.auth.token.email == email;
+    function isList(data, key, limit) {
+      return data[key] is list && data[key].size() <= limit;
     }
 
     match /catalog/main {
+      function isCatalog() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['regions', 'services'])
+          && isList(data, 'regions', 100)
+          && isList(data, 'services', 100);
+      }
       allow get: if true;
-      allow write: if isAdmin();
+      allow create, update: if isCatalog();
     }
 
     match /sops/{sopId} {
+      function isSop() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['divisions', 'slots', 'items'])
+          && isList(data, 'divisions', 100)
+          && isList(data, 'slots', 200)
+          && isList(data, 'items', 2000);
+      }
       allow get: if true;
-      allow write: if isAdmin();
+      allow create, update: if isSop()
+        && sopId.matches('^[a-z0-9-]+__[a-z0-9-]+$');
     }
 
-    // Volunteers do not sign in, so anyone with the link can tick items and
-    // move the timeline. They can only do that for an SOP that exists, and only
-    // in the shape the app writes.
     match /runs/{runId} {
       function isRun() {
         let data = request.resource.data;

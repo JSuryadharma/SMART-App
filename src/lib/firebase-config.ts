@@ -5,14 +5,13 @@ const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
 
 /**
  * Null until the values in .env.local are filled in (see .env.example). They
- * identify the project and are not secret; firestore.rules protects the data.
+ * identify the project and are not secret; firestore.rules limits what can be written.
  */
 export const firebaseConfig: FirebaseOptions | null =
   apiKey && projectId
     ? {
         apiKey,
         projectId,
-        authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
         appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
       }
     : null;

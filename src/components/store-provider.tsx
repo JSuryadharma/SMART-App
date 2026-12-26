@@ -12,7 +12,6 @@ import { firebaseConfig, useEmulators } from "@/lib/firebase-config";
 import { createLocalStore } from "@/lib/local-store";
 import {
   sopId,
-  type Account,
   type Connection,
   type Store,
   type Unsubscribe,
@@ -135,18 +134,6 @@ export function useRun(
           report,
         ),
       [store, report, regionId, serviceId, week],
-    ),
-  );
-}
-
-/** Undefined while loading, null when signed out. */
-export function useAccount(): Account | null | undefined {
-  const { store } = useStore();
-  return useWatched(
-    "account",
-    useCallback(
-      (onData: (account: Account | null) => void) => store.watchAccount(onData),
-      [store],
     ),
   );
 }

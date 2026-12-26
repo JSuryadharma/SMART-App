@@ -50,11 +50,9 @@ async function respond(request, url) {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  // "/__/" is reserved by Firebase Hosting for signing in.
   if (
     event.request.method !== "GET" ||
-    url.origin !== self.location.origin ||
-    url.pathname.startsWith("/__/")
+    url.origin !== self.location.origin
   ) {
     return;
   }

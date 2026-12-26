@@ -5,13 +5,11 @@ import { useState } from "react";
 import { addNamed, editCatalog, moveById, removeById, replaceById } from "@/lib/edit";
 import { readSelection } from "@/lib/selection";
 import type { Catalog } from "@/lib/types";
-import { useAccount, useCatalog, useStore } from "../store-provider";
+import { useCatalog, useStore } from "../store-provider";
 import {
   BackLink,
   Centered,
   PageBody,
-  primaryButton,
-  secondaryButton,
   SectionTitle,
 } from "../ui";
 import { EditableList } from "./editable-list";
@@ -20,74 +18,19 @@ import { SopEditor } from "./sop-editor";
 
 export function SettingsScreen() {
   const { store } = useStore();
-  const account = useAccount();
-  const allowed = !store.needsSignIn || account?.isAdmin;
-
   return (
     <PageBody>
       <div className="flex items-center gap-3">
         <BackLink href="/" label="Back to start" />
         <h1 className="text-[22px] font-bold">Settings</h1>
       </div>
-      {account === undefined ? (
-        <p className="text-sm text-muted">Loading…</p>
-      ) : (
-        <>
-          {store.needsSignIn && (
-            <SignIn email={account?.email} isAdmin={account?.isAdmin} />
-          )}
-          {!store.needsSignIn && (
-            <p className="rounded-xl bg-now-tint p-3.5 text-[13px] text-now-ink">
-              Firebase is not set up yet. Changes are kept on this device only.
-            </p>
-          )}
-          {allowed && <Editors />}
-        </>
+      {store.localOnly && (
+        <p className="rounded-xl bg-now-tint p-3.5 text-[13px] text-now-ink">
+          Firebase is not set up yet. Changes are kept on this device only.
+        </p>
       )}
+      <Editors />
     </PageBody>
-  );
-}
-
-function SignIn({ email, isAdmin }: { email?: string; isAdmin?: boolean }) {
-  const { store, report } = useStore();
-  if (!email) {
-    return (
-      <section className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4">
-        <p className="text-sm">
-          Only admins can change regions, positions, timelines and tasks.
-        </p>
-        <button
-          type="button"
-          onClick={() => store.signIn().catch(report)}
-          className={primaryButton}
-        >
-          Sign in with Google
-        </button>
-      </section>
-    );
-  }
-  return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4">
-      <div className="flex items-center gap-3">
-        <p className="min-w-0 flex-1 text-sm break-words">
-          Signed in as {email}
-        </p>
-        <button
-          type="button"
-          onClick={() => store.signOut().catch(report)}
-          className={secondaryButton}
-        >
-          Sign out
-        </button>
-      </div>
-      {!isAdmin && (
-        <p className="rounded-[10px] bg-alert-tint p-3 text-[13px] text-alert-ink">
-          This account is not an admin. To add it, open Firestore in the
-          Firebase console and create a document in the <b>admins</b> collection
-          whose ID is <b>{email}</b>. Then sign in again.
-        </p>
-      )}
-    </section>
   );
 }
 
