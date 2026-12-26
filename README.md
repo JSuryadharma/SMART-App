@@ -15,27 +15,29 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Without Firebase settings the app starts with a small
-made-up checklist and keeps everything in that browser.
+Open http://localhost:3000. In development the app starts with a small made-up
+checklist and keeps everything in that browser.
 
-## Connect Firebase
+## Put it online
 
-1. Create a Firebase project with a web app, a Firestore database (production
-   mode) and the Google sign-in method.
-2. Copy `.env.example` to `.env.local` and fill it in from the `firebaseConfig`
-   block of the web app.
-3. Publish the rules and the app:
+The live project is set in `.env.production` and `.firebaserc`. In the Firebase
+console it needs a Firestore database (production mode) and the Google sign-in
+method switched on.
+
+1. Publish the app and the Firestore rules:
 
    ```sh
-   npx firebase-tools login
-   npm run build
-   npx firebase-tools deploy --project <project-id>
+   npx firebase-tools@15 login
+   npm run deploy
    ```
 
-4. In the Firebase console, open Firestore and create a collection `admins` with
-   one empty document per admin. The document ID is the admin's Google email
-   address in lower case.
-5. Open the app, go to Settings, sign in, and import the SOP from Excel.
+2. In the Firebase console, open Firestore and create a collection `admins` with
+   one document per admin. The document ID is the admin's Google email address in
+   lower case; the fields do not matter.
+3. Open the app, go to Settings, sign in, and import the SOP from Excel.
+
+To run `npm run dev` against a Firebase project instead of sample data, copy
+`.env.example` to `.env.local` and fill it in.
 
 ## Excel layout
 
