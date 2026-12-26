@@ -3,6 +3,7 @@
     "rules": "firestore.rules"
   },
   "hosting": {
+    "site": "gms-smart-app",
     "public": "out",
     "cleanUrls": true,
     "ignore": ["firebase.json", "**/.*"],

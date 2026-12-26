@@ -20,7 +20,9 @@ checklist and keeps everything in that browser.
 
 ## Put it online
 
-The live project is set in `.env.production` and `.firebaserc`. In the Firebase
+The app lives at https://gms-smart-app.web.app, a Hosting site in the Firebase
+project `smart-app-6f2f5`. The project is set in `.env.production` and
+`.firebaserc`, the site in `firebase.json`. In the Firebase
 console it needs a Firestore database (production mode).
 
 1. Publish the app and the Firestore rules:
