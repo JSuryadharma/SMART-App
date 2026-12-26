@@ -5,15 +5,13 @@ export type Unsubscribe = () => void;
 /** How fresh the data on screen is. "local" means this device only. */
 export type Connection = "local" | "live" | "offline";
 
-export type Account = { email: string; isAdmin: boolean };
-
 /**
  * Everything the screens need from storage. There are two versions: Firestore,
  * and one that keeps the data in this browser until Firebase is configured.
  */
 export interface Store {
-  /** True when settings need an admin to sign in first. */
-  readonly needsSignIn: boolean;
+  /** True when data stays in this browser because Firebase is not set up. */
+  readonly localOnly: boolean;
 
   watchCatalog(
     onData: (catalog: Catalog) => void,
@@ -43,10 +41,6 @@ export interface Store {
   /** Applies `change` to the latest saved version, so edits never overwrite each other. */
   updateCatalog(change: (catalog: Catalog) => Catalog): Promise<void>;
   updateSop(key: SopKey, change: (sop: Sop | null) => Sop): Promise<void>;
-
-  watchAccount(onChange: (account: Account | null) => void): Unsubscribe;
-  signIn(): Promise<void>;
-  signOut(): Promise<void>;
 }
 
 export const EMPTY_RUN: Run = { slotId: null, done: {} };

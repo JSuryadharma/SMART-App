@@ -1,18 +1,8 @@
 import { initializeApp, type FirebaseOptions } from "firebase/app";
 import {
-  connectAuthEmulator,
-  getAuth,
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  type Auth,
-} from "firebase/auth";
-import {
   connectFirestoreEmulator,
   deleteField,
   doc,
-  getDoc,
   initializeFirestore,
   onSnapshot,
   persistentLocalCache,
@@ -42,27 +32,12 @@ export function createFirestoreStore(
   });
   if (emulators) connectFirestoreEmulator(db, "127.0.0.1", 8080);
 
-  // Opened on first use: only Settings signs in, so the checklist does not have
-  // to load Google's sign-in scripts.
-  let openedAuth: Auth | null = null;
-  function openAuth(): Auth {
-    if (!openedAuth) {
-      openedAuth = getAuth(app);
-      if (emulators) {
-        connectAuthEmulator(openedAuth, "http://127.0.0.1:9099", {
-          disableWarnings: true,
-        });
-      }
-    }
-    return openedAuth;
-  }
-
   const catalogRef = doc(db, "catalog", "main");
   const sopRef = (id: string) => doc(db, "sops", id);
   const runRef = (id: string) => doc(db, "runs", id);
 
   return {
-    needsSignIn: true,
+    localOnly: false,
 
     watchCatalog: (onData, onError) =>
       onSnapshot(
@@ -119,23 +94,5 @@ export function createFirestoreStore(
         const saved = (await transaction.get(ref)).data();
         transaction.set(ref, change((saved as Sop | undefined) ?? null));
       }),
-
-    watchAccount: (onChange) => {
-      const auth = openAuth();
-      return onAuthStateChanged(auth, async (user) => {
-        const email = user?.email;
-        if (!email) return onChange(null);
-        const isAdmin = await getDoc(doc(db, "admins", email)).then(
-          (snapshot) => snapshot.exists(),
-          () => false,
-        );
-        // Ignore the answer if the account changed while it was loading.
-        if (auth.currentUser?.uid === user.uid) onChange({ email, isAdmin });
-      });
-    },
-    async signIn() {
-      await signInWithPopup(openAuth(), new GoogleAuthProvider());
-    },
-    signOut: () => signOut(openAuth()),
   };
 }

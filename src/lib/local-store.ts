@@ -48,7 +48,7 @@ export function createLocalStore(): Store {
   const readRun = (key: string) => read<Run>(key) ?? EMPTY_RUN;
 
   return {
-    needsSignIn: false,
+    localOnly: true,
 
     watchCatalog: (onData) => watch("catalog", () => onData(readCatalog())),
     watchSop(key, onData) {
@@ -80,12 +80,5 @@ export function createLocalStore(): Store {
       const path = `sop/${sopId(key)}`;
       write(path, change(read<Sop>(path)));
     },
-
-    watchAccount(onChange) {
-      onChange(null);
-      return () => {};
-    },
-    async signIn() {},
-    async signOut() {},
   };
 }

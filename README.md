@@ -21,8 +21,7 @@ checklist and keeps everything in that browser.
 ## Put it online
 
 The live project is set in `.env.production` and `.firebaserc`. In the Firebase
-console it needs a Firestore database (production mode) and the Google sign-in
-method switched on.
+console it needs a Firestore database (production mode).
 
 1. Publish the app and the Firestore rules:
 
@@ -31,10 +30,7 @@ method switched on.
    npm run deploy
    ```
 
-2. In the Firebase console, open Firestore and create a collection `admins` with
-   one document per admin. The document ID is the admin's Google email address in
-   lower case; the fields do not matter.
-3. Open the app, go to Settings, sign in, and import the SOP from Excel.
+2. Open the app, go to Settings, and import the SOP from Excel.
 
 To run `npm run dev` against a Firebase project instead of sample data, copy
 `.env.example` to `.env.local` and fill it in.
@@ -56,16 +52,16 @@ ticks.
 
 ## How it works
 
-| Firestore document                   | Holds                                  | Who can write      |
-| ------------------------------------ | -------------------------------------- | ------------------ |
-| `catalog/main`                       | Regions and services                   | Admins             |
-| `sops/{region}__{service}`           | Positions, timeline and tasks          | Admins             |
-| `runs/{region}__{service}__{week}`   | Ticks and the current timeline         | Anyone             |
-| `admins/{email}`                     | Who is an admin                        | Firebase console   |
+| Firestore document                 | Holds                          |
+| ---------------------------------- | ------------------------------ |
+| `catalog/main`                     | Regions and services           |
+| `sops/{region}__{service}`         | Positions, timeline and tasks  |
+| `runs/{region}__{service}__{week}` | Ticks and the current timeline |
 
 - Ticks belong to an ISO week in Jakarta time, so every Monday starts unchecked.
-- Volunteers do not sign in. Anyone who has the link can read the checklist, tick
-  tasks, and choose the SC view.
+- There is no login. Anyone who has the link can read the checklist, tick tasks,
+  choose the SC view, and change the SOP in Settings. Keep the Excel file: it is
+  the backup if someone changes the SOP by mistake.
 - Ticks made offline are sent when the connection returns.
 
 ## Checks
