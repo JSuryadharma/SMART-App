@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { serviceIcon } from "@/lib/icons";
 import { lastSelection, pageUrl, rememberSelection } from "@/lib/selection";
 import type { Named, SopKey } from "@/lib/types";
 import { useCatalog, useSop } from "./store-provider";
 import { ThemeToggle } from "./theme-toggle";
-import { Centered, Icon, type IconName, PageBody, primaryButton, SectionTitle } from "./ui";
+import { Centered, Icon, PageBody, primaryButton, SectionTitle } from "./ui";
 
 export function StartScreen() {
   const catalog = useCatalog();
@@ -50,7 +49,7 @@ export function StartScreen() {
       </header>
 
       <section className="flex flex-col gap-2.5">
-        <SectionTitle icon="region">Region</SectionTitle>
+        <SectionTitle>Region</SectionTitle>
         <div className="grid grid-cols-2 gap-2.5">
           {catalog.regions.map((option) => (
             <OptionCard
@@ -59,14 +58,13 @@ export function StartScreen() {
               sopKey={{ ...key, regionId: option.id }}
               selected={option.id === region.id}
               onPick={() => setPicked({ ...key, regionId: option.id })}
-              icon="region"
             />
           ))}
         </div>
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <SectionTitle icon="calendar">Service</SectionTitle>
+        <SectionTitle>Service</SectionTitle>
         <div className="flex flex-col gap-2">
           {catalog.services.map((option) => (
             <OptionCard
@@ -75,7 +73,6 @@ export function StartScreen() {
               sopKey={{ ...key, serviceId: option.id }}
               selected={option.id === service.id}
               onPick={() => setPicked({ ...key, serviceId: option.id })}
-              icon={serviceIcon(option.name)}
             />
           ))}
         </div>
@@ -93,13 +90,11 @@ function OptionCard({
   sopKey,
   selected,
   onPick,
-  icon,
 }: {
   option: Named;
   sopKey: SopKey;
   selected: boolean;
   onPick: () => void;
-  icon: IconName;
 }) {
   const sop = useSop(sopKey);
   return (
@@ -113,7 +108,6 @@ function OptionCard({
           : "border border-line bg-card"
       } ${sop === null ? "text-muted" : ""}`}
     >
-      <Icon name={icon} className={selected ? "text-brand-ink" : "text-muted"} />
       <span className="min-w-0 flex-1 font-semibold">{option.name}</span>
       {sop === null && <span className="text-xs">No SOP</span>}
     </button>

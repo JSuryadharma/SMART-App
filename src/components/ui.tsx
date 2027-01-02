@@ -1,34 +1,18 @@
 import {
-  ArrowBigLeft,
-  ArrowBigRight,
-  ArrowBigUp,
-  Cake,
-  Calendar,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  Church,
   Clock,
   Eye,
   FileSpreadsheet,
-  HandCoins,
   History,
-  LayoutDashboard,
-  ListChecks,
-  MapPin,
-  MonitorPlay,
   Moon,
   Plus,
   Settings,
-  ShieldCheck,
   Sun,
   TriangleAlert,
-  User,
-  Users,
-  Video,
-  Wine,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -43,32 +27,13 @@ const ICONS = {
   sun: Sun,
   moon: Moon,
   eye: Eye,
-  // Menus
   timeline: Clock,
-  dashboard: LayoutDashboard,
-  tasks: ListChecks,
   history: History,
   settings: Settings,
   excel: FileSpreadsheet,
-  region: MapPin,
-  people: Users,
-  // Positions
-  coordinator: ShieldCheck,
-  front: ArrowBigUp,
-  left: ArrowBigLeft,
-  right: ArrowBigRight,
-  prompter: MonitorPlay,
-  video: Video,
-  person: User,
-  // Services
-  church: Church,
-  communion: Wine,
-  offering: HandCoins,
-  birthday: Cake,
-  calendar: Calendar,
 };
 
-export type IconName = keyof typeof ICONS;
+type IconName = keyof typeof ICONS;
 
 export function Icon({
   name,
@@ -114,19 +79,8 @@ export const primaryButton =
 export const secondaryButton =
   "flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-card px-4 text-sm font-semibold disabled:text-muted";
 
-export function SectionTitle({
-  icon,
-  children,
-}: {
-  icon: IconName;
-  children: React.ReactNode;
-}) {
-  return (
-    <h2 className="flex items-center gap-2 text-sm font-semibold text-muted">
-      <Icon name={icon} className="size-4.5" />
-      {children}
-    </h2>
-  );
+export function SectionTitle({ children }: { children: React.ReactNode }) {
+  return <h2 className="text-sm font-semibold text-muted">{children}</h2>;
 }
 
 export function ProgressBar({ value }: { value: number }) {

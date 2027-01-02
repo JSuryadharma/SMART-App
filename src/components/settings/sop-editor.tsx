@@ -13,15 +13,14 @@ import {
 import { newId } from "@/lib/names";
 import type { Sop, SopKey } from "@/lib/types";
 import { useSop, useStore } from "../store-provider";
-import { Icon } from "../ui";
 import { EditableList } from "./editable-list";
 import { ImportSop } from "./import-sop";
 import { Select } from "./select";
 
 const TABS = [
-  { id: "tasks", label: "Tasks", icon: "tasks" },
-  { id: "divisions", label: "Positions", icon: "people" },
-  { id: "slots", label: "Timeline", icon: "timeline" },
+  { id: "tasks", label: "Tasks" },
+  { id: "divisions", label: "Positions" },
+  { id: "slots", label: "Timeline" },
 ] as const;
 
 type Change = (edit: (sop: Sop) => Sop) => void;
@@ -43,15 +42,14 @@ export function SopEditor({ sopKey, title }: { sopKey: SopKey; title: string }) 
     <>
       <ImportSop sopKey={sopKey} title={title} current={sop} />
       <div className="grid grid-cols-3 gap-1 rounded-xl bg-line p-1">
-        {TABS.map(({ id, label, icon }) => (
+        {TABS.map(({ id, label }) => (
           <button
             key={id}
             type="button"
             aria-pressed={id === tab}
             onClick={() => setTab(id)}
-            className="flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-[10px] text-xs font-semibold text-soft aria-pressed:bg-card aria-pressed:text-ink"
+            className="min-h-11 rounded-[10px] text-sm font-semibold text-soft aria-pressed:bg-card aria-pressed:text-ink"
           >
-            <Icon name={icon} />
             {label}
           </button>
         ))}

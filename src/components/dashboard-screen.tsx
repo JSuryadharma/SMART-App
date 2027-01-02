@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { divisionGroups, percent } from "@/lib/progress";
-import { positionIcon } from "@/lib/icons";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Sop } from "@/lib/types";
 import { CoordinatorTabs } from "./coordinator-tabs";
@@ -60,7 +59,6 @@ function Dashboard({
       <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-2.5 px-3 pt-3 pb-6">
         <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-card p-3.5">
           <div className="flex items-center gap-2.5">
-            <Icon name="people" className="size-5 text-muted" />
             <h1 className="flex-1 text-[15px] font-bold">Everyone</h1>
             <MissedCount count={missed} />
             <span className="text-[13px] text-soft">
@@ -84,10 +82,6 @@ function Dashboard({
                 }`}
               >
                 <span className="flex items-center gap-2.5">
-                  <Icon
-                    name={positionIcon(row.division)}
-                    className="size-5 text-muted"
-                  />
                   <span className="min-w-0 flex-1 text-[15px] font-semibold">
                     {row.division.name}
                   </span>

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { positionIcon } from "@/lib/icons";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Connection } from "@/lib/store";
 import type { Division, Slot, Sop } from "@/lib/types";
@@ -46,7 +45,6 @@ export function TopBar({
               href={pageUrl("/view", { ...selection, show: undefined })}
               className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-[10px] border border-line bg-page px-3"
             >
-              <Icon name={positionIcon(viewer)} className="size-5 text-brand-ink" />
               <span className="sr-only">View as</span>
               <span className="truncate text-sm font-semibold">
                 {viewer.name}

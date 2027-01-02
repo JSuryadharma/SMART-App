@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { countDone, sopInWeek, type History } from "@/lib/history";
-import { positionIcon } from "@/lib/icons";
 import { percent } from "@/lib/progress";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Run, Sop } from "@/lib/types";
@@ -80,7 +79,6 @@ function WeekList({
                 className="flex flex-col gap-2 rounded-2xl border border-line bg-card px-4 py-3.5"
               >
                 <span className="flex items-center gap-2.5">
-                  <Icon name="calendar" className="size-5 text-muted" />
                   <span className="flex-1 font-semibold">
                     {weekLabel(week)}
                   </span>
@@ -137,7 +135,6 @@ function DivisionHistory({
   return (
     <details className="group rounded-2xl border border-line bg-card">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-2 px-4 py-2 [&::-webkit-details-marker]:hidden">
-        <Icon name={positionIcon(division)} className="size-5 text-muted" />
         <span className="flex-1 font-semibold">{division.name}</span>
         <span className="text-[13px] text-soft">
           {done}/{total}

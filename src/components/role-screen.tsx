@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { positionIcon } from "@/lib/icons";
 import { pageUrl } from "@/lib/selection";
 import { useCatalog } from "./store-provider";
 import { BackLink, Icon, PageBody, secondaryButton } from "./ui";
@@ -50,15 +49,6 @@ export function RoleScreen() {
                           : "border border-line bg-card"
                       }`}
                     >
-                      <span
-                        className={`flex size-10 shrink-0 items-center justify-center rounded-[10px] ${
-                          division.coordinator
-                            ? "bg-brand text-white"
-                            : "bg-page text-soft"
-                        }`}
-                      >
-                        <Icon name={positionIcon(division)} />
-                      </span>
                       <span className="min-w-0 flex-1 font-semibold">
                         {division.name}
                       </span>

@@ -50,9 +50,8 @@ export function TimelineSheet({
       <div className="flex shrink-0 items-center gap-3 border-b border-line py-2 pr-3 pl-5">
         <h2
           id="timeline-title"
-          className="flex flex-1 items-center gap-2 text-lg font-bold"
+          className="flex-1 text-lg font-bold"
         >
-          <Icon name="timeline" />
           Timeline
         </h2>
         <button

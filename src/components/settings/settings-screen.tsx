@@ -9,7 +9,6 @@ import { useCatalog, useStore } from "../store-provider";
 import {
   BackLink,
   Centered,
-  type IconName,
   PageBody,
   SectionTitle,
 } from "../ui";
@@ -44,14 +43,12 @@ function Editors() {
       <NamedSection
         catalog={catalog}
         part="regions"
-        icon="region"
         title="Regions"
         noun="region"
       />
       <NamedSection
         catalog={catalog}
         part="services"
-        icon="calendar"
         title="Services"
         noun="service"
       />
@@ -70,7 +67,7 @@ function ChecklistSection({ catalog }: { catalog: Catalog }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <SectionTitle icon="tasks">Checklist</SectionTitle>
+      <SectionTitle>Checklist</SectionTitle>
       {region && service ? (
         <>
           <div className="grid grid-cols-2 gap-2.5">
@@ -105,13 +102,11 @@ function ChecklistSection({ catalog }: { catalog: Catalog }) {
 function NamedSection({
   catalog,
   part,
-  icon,
   title,
   noun,
 }: {
   catalog: Catalog;
   part: keyof Catalog;
-  icon: IconName;
   title: string;
   noun: string;
 }) {
@@ -121,7 +116,7 @@ function NamedSection({
   };
   return (
     <section className="flex flex-col gap-3">
-      <SectionTitle icon={icon}>{title}</SectionTitle>
+      <SectionTitle>{title}</SectionTitle>
       <EditableList
         entries={catalog[part]}
         fields={[{ key: "name", label: "Name" }]}
