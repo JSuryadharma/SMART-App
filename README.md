@@ -59,8 +59,13 @@ ticks.
 | `catalog/main`                     | Regions and services           |
 | `sops/{region}__{service}`         | Positions, timeline and tasks  |
 | `runs/{region}__{service}__{week}` | Ticks and the current timeline |
+| `versions/{region}__{service}__{week}` | SOP as it was up to that week |
 
-- Ticks belong to an ISO week in Jakarta time, so every Monday starts unchecked.
+- Ticks belong to a week that runs from Tuesday to Monday in Jakarta time, so the
+  checklist starts unchecked every Tuesday at 00:00. Nothing is erased: earlier
+  weeks stay stored, and the last 26 can be opened under "Past weeks".
+- The first edit of an SOP in a week saves the version before it, so past weeks
+  keep showing the tasks they were run with.
 - There is no login. Anyone who has the link can read the checklist, tick tasks,
   choose the SC view, and change the SOP in Settings. Keep the Excel file: it is
   the backup if someone changes the SOP by mistake.

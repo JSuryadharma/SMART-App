@@ -1,14 +1,19 @@
 import { initializeApp, type FirebaseOptions } from "firebase/app";
 import {
   connectFirestoreEmulator,
+  collection,
   deleteField,
   doc,
+  documentId,
+  getDocs,
   initializeFirestore,
   onSnapshot,
   persistentLocalCache,
   persistentMultipleTabManager,
+  query,
   runTransaction,
   setDoc,
+  where,
 } from "firebase/firestore";
 import {
   DEFAULT_CATALOG,
@@ -18,6 +23,7 @@ import {
   type Store,
 } from "./store";
 import type { Catalog, Run, Sop } from "./types";
+import { weeksAgo } from "./week";
 
 export function createFirestoreStore(
   config: FirebaseOptions,
@@ -70,6 +76,38 @@ export function createFirestoreStore(
         onError,
       ),
 
+    async loadHistory(key, since, until) {
+      // Document ids end in the week, so a range of ids is a range of weeks.
+      async function weeks<T>(name: "runs" | "versions") {
+        const found = await getDocs(
+          query(
+            collection(db, name),
+            where(documentId(), ">=", runId(key, since)),
+            where(documentId(), "<", runId(key, until)),
+          ),
+        );
+        return Object.fromEntries(
+          found.docs.map((entry) => [
+            entry.id.slice(runId(key, "").length),
+            entry.data() as T,
+          ]),
+        );
+      }
+      const [runs, versions] = await Promise.all([
+        weeks<Partial<Run>>("runs"),
+        weeks<Sop>("versions"),
+      ]);
+      return {
+        runs: Object.fromEntries(
+          Object.entries(runs).map(([week, run]) => [
+            week,
+            { ...EMPTY_RUN, ...run },
+          ]),
+        ),
+        versions,
+      };
+    },
+
     // Merged field by field, so phones ticking at the same time never collide.
     setDone: (key, week, itemId, done) =>
       setDoc(
@@ -91,7 +129,10 @@ export function createFirestoreStore(
     updateSop: (key, change) =>
       runTransaction(db, async (transaction) => {
         const ref = sopRef(sopId(key));
+        const versionRef = doc(db, "versions", runId(key, weeksAgo(1)));
         const saved = (await transaction.get(ref)).data();
+        const version = await transaction.get(versionRef);
+        if (saved && !version.exists()) transaction.set(versionRef, saved);
         transaction.set(ref, change((saved as Sop | undefined) ?? null));
       }),
   };

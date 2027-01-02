@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { firebaseConfig, useEmulators } from "@/lib/firebase-config";
+import { HISTORY_WEEKS, type History } from "@/lib/history";
 import { createLocalStore } from "@/lib/local-store";
 import {
   sopId,
@@ -17,7 +18,7 @@ import {
   type Unsubscribe,
 } from "@/lib/store";
 import type { Catalog, Run, Sop, SopKey } from "@/lib/types";
-import { weekId } from "@/lib/week";
+import { weekId, weeksAgo } from "@/lib/week";
 import { Centered } from "./ui";
 
 type Context = { store: Store; report: (error: unknown) => void };
@@ -133,6 +134,29 @@ export function useRun(
           (run, connection) => onData({ run, connection }),
           report,
         ),
+      [store, report, regionId, serviceId, week],
+    ),
+  );
+}
+
+/** The weeks before this one, or undefined while they load. */
+export function useHistory(
+  { regionId, serviceId }: SopKey,
+  week: string,
+): History | undefined {
+  const { store, report } = useStore();
+  return useWatched(
+    `history ${sopId({ regionId, serviceId })} ${week}`,
+    useCallback(
+      (onData: (history: History) => void) => {
+        let active = true;
+        store
+          .loadHistory({ regionId, serviceId }, weeksAgo(HISTORY_WEEKS), week)
+          .then((history) => active && onData(history), report);
+        return () => {
+          active = false;
+        };
+      },
       [store, report, regionId, serviceId, week],
     ),
   );

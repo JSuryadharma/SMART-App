@@ -6,7 +6,7 @@ import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Sop } from "@/lib/types";
 import { CoordinatorTabs } from "./coordinator-tabs";
 import { TopBar } from "./top-bar";
-import { Centered, Chip, Icon, ProgressBar } from "./ui";
+import { Centered, Chip, Icon, ProgressBar, secondaryButton } from "./ui";
 import { useLiveSlot } from "./use-live-slot";
 import { WithViewer } from "./with-sop";
 
@@ -126,6 +126,12 @@ function Dashboard({
             </li>
           ))}
         </ul>
+        <Link
+          href={pageUrl("/history", { ...selection, show: undefined })}
+          className={`${secondaryButton} text-brand`}
+        >
+          Past weeks
+        </Link>
       </main>
       <CoordinatorTabs selection={selection} active="dashboard" />
     </div>

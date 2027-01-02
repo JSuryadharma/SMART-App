@@ -81,7 +81,7 @@ export function StartScreen() {
       <div className="mt-auto flex flex-col gap-3">
         <ContinueButton sopKey={key} />
         <p className="text-center text-xs text-muted">
-          Ticks reset every Monday ·{" "}
+          A new week starts every Tuesday ·{" "}
           <Link
             href={pageUrl("/settings", key)}
             className="inline-block py-3 font-semibold text-brand"

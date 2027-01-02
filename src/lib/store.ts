@@ -1,3 +1,4 @@
+import type { History } from "./history";
 import type { Catalog, Run, Sop, SopKey } from "./types";
 
 export type Unsubscribe = () => void;
@@ -30,6 +31,9 @@ export interface Store {
     onError: (error: Error) => void,
   ): Unsubscribe;
 
+  /** Ticks and SOP versions of the weeks from `since` up to, not including, `until`. */
+  loadHistory(key: SopKey, since: string, until: string): Promise<History>;
+
   setDone(
     key: SopKey,
     week: string,
@@ -40,6 +44,7 @@ export interface Store {
 
   /** Applies `change` to the latest saved version, so edits never overwrite each other. */
   updateCatalog(change: (catalog: Catalog) => Catalog): Promise<void>;
+  /** As updateCatalog, and keeps the version that past weeks were run with. */
   updateSop(key: SopKey, change: (sop: Sop | null) => Sop): Promise<void>;
 }
 
@@ -63,6 +68,7 @@ export function sopId({ regionId, serviceId }: SopKey): string {
   return `${regionId}__${serviceId}`;
 }
 
+/** Names the ticks of a week, and the SOP version saved for it. */
 export function runId(key: SopKey, week: string): string {
   return `${sopId(key)}__${week}`;
 }
