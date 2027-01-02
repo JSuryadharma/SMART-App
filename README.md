@@ -63,7 +63,7 @@ ticks.
 
 - Ticks belong to a week that runs from Tuesday to Monday in Jakarta time, so the
   checklist starts unchecked every Tuesday at 00:00. Nothing is erased: earlier
-  weeks stay stored, and the last 26 can be opened under "Past weeks".
+  weeks stay stored, and the last 26 can be opened under "Histori".
 - The first edit of an SOP in a week saves the version before it, so past weeks
   keep showing the tasks they were run with.
 - There is no login. Anyone who has the link can read the checklist, tick tasks,

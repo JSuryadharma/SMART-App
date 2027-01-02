@@ -79,7 +79,7 @@ export function RoleScreen() {
               href={pageUrl("/history", selection)}
               className={`${secondaryButton} text-brand`}
             >
-              Past weeks
+              Histori
             </Link>
           </PageBody>
         );

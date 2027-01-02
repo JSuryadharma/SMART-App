@@ -35,7 +35,7 @@ function HistoryPage({ selection, sop }: { selection: Selection; sop: Sop }) {
           />
         )}
         <h1 className="text-[22px] font-bold">
-          {week ? weekLabel(week) : "Past weeks"}
+          {week ? weekLabel(week) : "Histori"}
         </h1>
       </div>
       {!history ? (

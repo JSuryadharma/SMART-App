@@ -1,7 +1,7 @@
 import type { Run, Sop } from "./types";
 
 /**
- * Past weeks of one SOP, keyed by week id. When an SOP is edited, the version
+ * Histori of one SOP, keyed by week id. When an SOP is edited, the version
  * from before the edit is saved under the week before, so `versions` holds the
  * SOP as it was up to and including that week.
  */

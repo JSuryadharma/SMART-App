@@ -130,7 +130,7 @@ function Dashboard({
           href={pageUrl("/history", { ...selection, show: undefined })}
           className={`${secondaryButton} text-brand`}
         >
-          Past weeks
+          Histori
         </Link>
       </main>
       <CoordinatorTabs selection={selection} active="dashboard" />
