@@ -7,7 +7,6 @@ import { percent } from "@/lib/progress";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Run, Sop } from "@/lib/types";
 import { weekLabel } from "@/lib/week";
-import { CoordinatorTabs } from "./coordinator-tabs";
 import { useHistory, useWeek } from "./store-provider";
 import { BackLink, Completed, Icon, PageBody, ProgressBar } from "./ui";
 import { WithSop } from "./with-sop";
@@ -24,40 +23,29 @@ function HistoryPage({ selection, sop }: { selection: Selection; sop: Sop }) {
   const history = useHistory(selection, useWeek());
   const { week, ...list } = selection;
   const run = week ? history?.runs[week] : undefined;
-  const coordinator = sop.divisions.some(
-    (division) => division.id === selection.as && division.coordinator,
-  );
 
   return (
-    <div className="flex min-h-dvh flex-col [&>main]:min-h-0 [&>main]:w-full [&>main]:flex-1">
-      <PageBody>
-        <div className="flex items-center gap-3">
-          {week ? (
-            <BackLink
-              href={pageUrl("/history", list)}
-              label="Back to all weeks"
-            />
-          ) : (
-            !coordinator && (
-              <BackLink href={pageUrl("/view", list)} label="Back" />
-            )
-          )}
-          <h1 className="text-[22px] font-bold">
-            {week ? weekLabel(week) : "Histori"}
-          </h1>
-        </div>
-        {!history ? (
-          <p className="text-sm text-muted">Loading…</p>
-        ) : !week ? (
-          <WeekList selection={list} history={history} sop={sop} />
-        ) : run ? (
-          <WeekDetail run={run} sop={sopInWeek(history.versions, week, sop)} />
+    <PageBody>
+      <div className="flex items-center gap-3">
+        {week ? (
+          <BackLink href={pageUrl("/history", list)} label="Back to all weeks" />
         ) : (
-          <p className="text-sm text-muted">Nothing was ticked in this week.</p>
+          <BackLink href={pageUrl("/view", list)} label="Back" />
         )}
-      </PageBody>
-      {coordinator && <CoordinatorTabs selection={list} active="history" />}
-    </div>
+        <h1 className="text-[22px] font-bold">
+          {week ? weekLabel(week) : "Histori"}
+        </h1>
+      </div>
+      {!history ? (
+        <p className="text-sm text-muted">Loading…</p>
+      ) : !week ? (
+        <WeekList selection={list} history={history} sop={sop} />
+      ) : run ? (
+        <WeekDetail run={run} sop={sopInWeek(history.versions, week, sop)} />
+      ) : (
+        <p className="text-sm text-muted">Nothing was ticked in this week.</p>
+      )}
+    </PageBody>
   );
 }
 
