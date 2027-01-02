@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { slotName } from "@/lib/names";
 import {
   divisionGroups,
   percent,
@@ -11,7 +12,7 @@ import type { Selection } from "@/lib/selection";
 import type { Division, Item, Sop } from "@/lib/types";
 import { CoordinatorTabs } from "./coordinator-tabs";
 import { TopBar } from "./top-bar";
-import { Centered, Chip, Completed, Icon, ProgressBar } from "./ui";
+import { Centered, Chip, Completed, Icon, MissedChip, ProgressBar } from "./ui";
 import { useLiveSlot } from "./use-live-slot";
 import { WithViewer } from "./with-sop";
 
@@ -160,7 +161,7 @@ function SlotCard({
             className="flex min-h-12 w-full items-center gap-2.5 px-3.5 py-2 text-left text-muted"
           >
             <span className="flex flex-1 flex-col gap-0.5 text-sm">
-              {[slot.label, slot.sub].filter(Boolean).join(" · ")}
+              {slotName(slot)}
               {count}
             </span>
             <Icon name={expanded ? "up" : "down"} className="size-4" />
@@ -176,7 +177,7 @@ function SlotCard({
             {count}
           </h2>
           {status === "current" && <Chip tone="now">Now</Chip>}
-          {missed > 0 && <Chip tone="alert">{missed} missed</Chip>}
+          <MissedChip count={missed} />
         </div>
       )}
       {(!finished || expanded) && (

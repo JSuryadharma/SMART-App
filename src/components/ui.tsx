@@ -131,3 +131,14 @@ export function Completed({ done, total }: { done: number; total: number }) {
     </span>
   );
 }
+
+/** How many tasks were left undone in one slot that has passed. */
+export function MissedChip({ count }: { count: number }) {
+  if (count === 0) return null;
+  return (
+    <Chip tone="alert">
+      <Icon name="warning" className="size-3.5" />
+      {count} missed
+    </Chip>
+  );
+}

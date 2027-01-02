@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { countDone, sopInWeek, type History } from "@/lib/history";
+import { slotName } from "@/lib/names";
 import { percent } from "@/lib/progress";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Run, Sop } from "@/lib/types";
@@ -147,7 +148,7 @@ function DivisionHistory({
           return (
             <section key={slot.id} className="flex flex-col gap-2">
               <h2 className="text-[13px] font-semibold text-muted">
-                {[slot.label, slot.sub].filter(Boolean).join(" · ")}
+                {slotName(slot)}
               </h2>
               <ul className="flex flex-col gap-2">
                 {items.map((item) => (

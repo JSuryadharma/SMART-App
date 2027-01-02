@@ -27,3 +27,8 @@ export function newId(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(8));
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
+
+/** A slot's label with its detail, since several slots can share a label. */
+export function slotName({ label, sub }: { label: string; sub: string }) {
+  return [label, sub].filter(Boolean).join(" · ");
+}

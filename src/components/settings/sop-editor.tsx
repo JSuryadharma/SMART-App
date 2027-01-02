@@ -10,7 +10,7 @@ import {
   removeSlot,
   replaceById,
 } from "@/lib/edit";
-import { newId } from "@/lib/names";
+import { newId, slotName } from "@/lib/names";
 import type { Sop, SopKey } from "@/lib/types";
 import { useSop, useStore } from "../store-provider";
 import { EditableList } from "./editable-list";
@@ -94,7 +94,7 @@ function Tasks({ sop, change }: { sop: Sop; change: Change }) {
         value={slot.id}
         options={sop.slots.map((s) => ({
           id: s.id,
-          name: [s.label, s.sub].filter(Boolean).join(" · "),
+          name: slotName(s),
         }))}
         onChange={setSlotId}
       />

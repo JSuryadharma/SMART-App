@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { slotName } from "@/lib/names";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Connection } from "@/lib/store";
 import type { Division, Slot, Sop } from "@/lib/types";
@@ -35,17 +36,6 @@ export function TopBar({
   const [choosing, setChoosing] = useState(false);
   const slot = sop.slots[live.index];
   const connection = CONNECTIONS[live.connection];
-  const current = slot && (
-    <span className="flex min-w-0 flex-1 flex-col">
-      <span className="text-[11px] font-semibold tracking-wide text-now-ink uppercase">
-        {live.peeking ? "Peeking" : "Now"} · {live.index + 1} of{" "}
-        {sop.slots.length}
-      </span>
-      <span className="truncate text-[15px] font-semibold">
-        {[slot.label, slot.sub].filter(Boolean).join(" · ")}
-      </span>
-    </span>
-  );
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-card pt-[env(safe-area-inset-top)]">
@@ -83,46 +73,49 @@ export function TopBar({
           </span>
         </div>
 
-        {slot && viewer.coordinator && (
-          <>
-            <div className="flex items-stretch gap-1.5">
+        {slot && (
+          <div className="flex items-stretch gap-1.5">
+            {viewer.coordinator && (
               <StepButton
                 icon="back"
                 action="Back to"
                 target={sop.slots[live.index - 1]}
                 onPick={live.pickSlot}
               />
-              <div className="flex min-h-14 min-w-0 flex-1 items-center rounded-xl border border-now bg-now-tint px-3 py-2">
-                {current}
-              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => setChoosing(true)}
+              className="flex min-h-14 min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-now bg-now-tint px-3 py-2 text-left"
+            >
+              <Icon name="timeline" className="size-5 text-now-ink" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-xs font-semibold text-now-ink">
+                  {viewer.coordinator
+                    ? "Set timeline"
+                    : live.peeking
+                      ? "Peeking"
+                      : "Now"}{" "}
+                  · {live.index + 1} of {sop.slots.length}
+                </span>
+                <span className="truncate text-[15px] font-semibold">
+                  {slotName(slot)}
+                </span>
+              </span>
+              <Icon name="down" className="size-5 text-now-ink" />
+              {!viewer.coordinator && (
+                <span className="sr-only">Open timeline</span>
+              )}
+            </button>
+            {viewer.coordinator && (
               <StepButton
                 icon="forward"
                 action="Next:"
                 target={sop.slots[live.index + 1]}
                 onPick={live.pickSlot}
               />
-            </div>
-            <button
-              type="button"
-              onClick={() => setChoosing(true)}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-now px-3 font-semibold text-on-now"
-            >
-              <Icon name="timeline" />
-              Set timeline
-            </button>
-          </>
-        )}
-        {slot && !viewer.coordinator && (
-          <button
-            type="button"
-            onClick={() => setChoosing(true)}
-            className="flex min-h-14 items-center gap-2.5 rounded-xl border border-now bg-now-tint px-3 py-2 text-left"
-          >
-            <Icon name="timeline" className="size-5 text-now-ink" />
-            {current}
-            <Icon name="down" className="size-5 text-now-ink" />
-            <span className="sr-only">Open timeline</span>
-          </button>
+            )}
+          </div>
         )}
         {live.peeking && (
           <button
