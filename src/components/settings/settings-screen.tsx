@@ -26,7 +26,7 @@ export function SettingsScreen() {
       </div>
       {store.localOnly && (
         <p className="rounded-xl bg-now-tint p-3.5 text-[13px] text-now-ink">
-          Firebase is not set up yet. Changes are kept on this device only.
+          Saved on this device only.
         </p>
       )}
       <Editors />
@@ -121,7 +121,7 @@ function NamedSection({
         entries={catalog[part]}
         fields={[{ key: "name", label: "Name" }]}
         noun={noun}
-        deleteNote={`This ${noun} disappears from the start screen. Its checklists are kept and come back if you add the same name again.`}
+        deleteNote={`Hides this ${noun}. Add the same name to bring it back.`}
         onAdd={({ name }) => change((list) => addNamed(list, name))}
         onSave={(id, values) => change((list) => replaceById(list, id, values))}
         onMove={(id, step) => change((list) => moveById(list, id, step))}

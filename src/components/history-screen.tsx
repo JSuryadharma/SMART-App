@@ -63,12 +63,9 @@ function WeekList({
   const weeks = Object.keys(history.runs).sort().reverse();
   return (
     <>
-      <p className="text-sm text-muted">
-        Each week is kept when a new one starts, on Tuesday at 00:00 WIB.
-      </p>
       {weeks.length === 0 && (
-        <p className="rounded-xl border border-line bg-white p-4 text-sm">
-          No past weeks yet. This week appears here from Tuesday.
+        <p className="rounded-xl border border-line bg-card p-4 text-sm">
+          No past weeks yet
         </p>
       )}
       <ul className="flex flex-col gap-2.5">
@@ -79,14 +76,14 @@ function WeekList({
             <li key={week}>
               <Link
                 href={pageUrl("/history", { ...selection, week })}
-                className="flex flex-col gap-2 rounded-2xl border border-line bg-white px-4 py-3.5"
+                className="flex flex-col gap-2 rounded-2xl border border-line bg-card px-4 py-3.5"
               >
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-2.5">
                   <span className="flex-1 font-semibold">
                     {weekLabel(week)}
                   </span>
                   <span className="text-[13px] text-soft">
-                    {done} of {total} done
+                    {done}/{total}
                   </span>
                   <Icon name="forward" className="size-4.5 text-muted" />
                 </span>
@@ -106,7 +103,7 @@ function WeekDetail({ run, sop }: { run: Run; sop: Sop }) {
     <>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-soft">
-          {done} of {total} done
+          {done}/{total}
         </p>
         <ProgressBar value={percent(done, total)} />
       </div>
@@ -136,11 +133,11 @@ function DivisionHistory({
   const mine = sop.items.filter((item) => item.divisionId === division.id);
   const { done, total } = countDone(mine, run.done);
   return (
-    <details className="group rounded-2xl border border-line bg-white">
+    <details className="group rounded-2xl border border-line bg-card">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-2 px-4 py-2 [&::-webkit-details-marker]:hidden">
         <span className="flex-1 font-semibold">{division.name}</span>
         <span className="text-[13px] text-soft">
-          {done} of {total} done
+          {done}/{total}
         </span>
         <Icon
           name="down"
@@ -178,7 +175,7 @@ function HistoryItem({ text, done }: { text: string; done: boolean }) {
     <li className="flex items-start gap-2.5 text-sm">
       <span
         className={`mt-px flex size-5 shrink-0 items-center justify-center rounded-md border-2 text-white ${
-          done ? "border-brand bg-brand" : "border-alert bg-white"
+          done ? "border-brand bg-brand" : "border-alert bg-card"
         }`}
       >
         {done && <Icon name="check" className="size-3.5" />}

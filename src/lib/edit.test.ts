@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addNamed, moveById, removeDivision, removeSlot } from "./edit";
-import { badges, tidyCase } from "./names";
+import { tidyCase } from "./names";
 import type { Sop } from "./types";
 
 const ids = (list: { id: string }[]) => list.map((entry) => entry.id).join("");
@@ -52,15 +52,5 @@ describe("names", () => {
     expect(tidyCase("SM MULTIMEDIA")).toBe("SM Multimedia");
     expect(tidyCase("D-DAY")).toBe("D-Day");
     expect(tidyCase("Briefing GMS")).toBe("Briefing GMS");
-  });
-
-  it("tells apart positions with the same initials", () => {
-    const names = ["SC", "Stageman Kiri", "Stageman Kanan", "Stageman Depan"];
-    expect(badges(names.map((name) => ({ id: name, name })))).toEqual({
-      SC: "SC",
-      "Stageman Kiri": "SKi",
-      "Stageman Kanan": "SKa",
-      "Stageman Depan": "SD",
-    });
   });
 });

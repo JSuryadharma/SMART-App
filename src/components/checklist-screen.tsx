@@ -89,18 +89,18 @@ function Checklist({
         shown={shown}
         live={live}
       >
-        <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between gap-3 text-xs text-soft">
-            <span className="truncate">
-              {readOnly
-                ? `${shown.name} · read only`
-                : "Your tasks in this slot"}
-            </span>
-            <span className="shrink-0">
-              {total === 0 ? "Nothing in this slot" : `${done} of ${total} done`}
-            </span>
-          </div>
+        {readOnly && (
+          <p className="flex items-center gap-2 text-sm font-semibold">
+            <Icon name="eye" className="size-5 text-muted" />
+            {shown.name}
+            <span className="sr-only">, read only</span>
+          </p>
+        )}
+        <div className="flex items-center gap-3">
           <ProgressBar value={percent(done, total)} />
+          <span className="shrink-0 text-xs text-soft">
+            {total === 0 ? "–" : `${done}/${total}`}
+          </span>
         </div>
       </TopBar>
 
@@ -151,7 +151,7 @@ function SlotCard({
   return (
     <section
       data-current={status === "current" || undefined}
-      className={`scroll-mt-56 rounded-2xl bg-white ${border}`}
+      className={`scroll-mt-56 rounded-2xl bg-card ${border}`}
     >
       {finished ? (
         <h2>
@@ -161,7 +161,7 @@ function SlotCard({
             onClick={() => setExpanded(!expanded)}
             className="flex min-h-12 w-full items-center gap-2.5 px-3.5 py-2 text-left text-muted"
           >
-            <Icon name="check" className="size-4.5 text-brand" />
+            <Icon name="check" className="size-4.5 text-brand-ink" />
             <span className="flex-1 text-sm">
               {[slot.label, slot.sub].filter(Boolean).join(" · ")}
             </span>
@@ -202,17 +202,17 @@ function SlotCard({
 const ROW: Record<ItemState, string> = {
   done: "",
   next: "bg-now-tint ring-2 ring-now ring-inset",
-  current: "bg-[#fffbeb]",
+  current: "bg-now-faint",
   missed: "bg-alert-tint",
   upcoming: "",
 };
 
 const BOX: Record<ItemState, string> = {
   done: "border-brand bg-brand",
-  next: "border-now-ink bg-white",
-  current: "border-now-ink bg-white",
-  missed: "border-alert bg-white",
-  upcoming: "border-[#8b94a1] bg-white",
+  next: "border-now-ink bg-card",
+  current: "border-now-ink bg-card",
+  missed: "border-alert bg-card",
+  upcoming: "border-field bg-card",
 };
 
 function ItemRow({
@@ -230,7 +230,7 @@ function ItemRow({
   return (
     <li data-next={state === "next" || undefined} className="scroll-mt-64">
       <label
-        className={`flex min-h-12 items-start gap-2.5 rounded-[10px] px-2 py-2.5 ${ROW[state]}`}
+        className={`relative flex min-h-12 items-start gap-2.5 rounded-[10px] px-2 py-2.5 ${ROW[state]}`}
       >
         <input
           type="checkbox"
@@ -247,8 +247,8 @@ function ItemRow({
         </span>
         <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
           {state === "next" && (
-            <span className="rounded-md bg-now px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-[#3d2800] uppercase">
-              Do this next
+            <span className="rounded-md bg-now px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-on-now uppercase">
+              Next
             </span>
           )}
           {state === "missed" && (

@@ -13,7 +13,7 @@ export type Field<K extends string> = {
 type Values<K extends string> = Record<K, string>;
 
 const input =
-  "w-full rounded-[10px] border border-[#8b94a1] bg-white px-3 py-2.5 text-base";
+  "w-full rounded-[10px] border border-field bg-card px-3 py-2.5 text-base";
 
 /** A list whose entries can be added, edited, reordered and deleted in place. */
 export function EditableList<K extends string>({
@@ -51,7 +51,7 @@ export function EditableList<K extends string>({
           return (
             <li
               key={entry.id}
-              className="rounded-xl border border-line bg-white"
+              className="rounded-xl border border-line bg-card"
             >
               {editing === entry.id ? (
                 <EntryForm
@@ -104,7 +104,7 @@ export function EditableList<K extends string>({
         })}
       </ul>
       {editing === "new" ? (
-        <div className="rounded-xl border border-line bg-white">
+        <div className="rounded-xl border border-line bg-card">
           <EntryForm
             fields={fields}
             initial={blank}
@@ -119,8 +119,9 @@ export function EditableList<K extends string>({
         <button
           type="button"
           onClick={() => setEditing("new")}
-          className={`${secondaryButton} text-brand`}
+          className={`${secondaryButton} text-brand-ink`}
         >
+          <Icon name="add" />
           Add {noun}
         </button>
       )}
@@ -222,7 +223,7 @@ function EntryForm<K extends string>({
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="ml-auto min-h-11 rounded-xl px-3 text-sm font-semibold text-alert"
+            className="ml-auto min-h-11 rounded-xl px-3 text-sm font-semibold text-alert-ink"
           >
             Delete
           </button>

@@ -5,7 +5,7 @@ import { keepIds, sheetToSop, type Sheet } from "@/lib/sheet";
 import type { Sop, SopKey } from "@/lib/types";
 import { readWorkbook } from "@/lib/xlsx";
 import { useStore } from "../store-provider";
-import { secondaryButton } from "../ui";
+import { Icon, secondaryButton } from "../ui";
 import { Select } from "./select";
 
 type Status =
@@ -81,12 +81,13 @@ export function ImportSop({
   const busy = status.step !== "idle";
   return (
     <div className="flex flex-col gap-2">
-      <label className={`${secondaryButton} text-brand`}>
+      <label className={`${secondaryButton} text-brand-ink`}>
+        <Icon name="excel" />
         {status.step === "reading"
           ? "Reading file…"
           : status.step === "saving"
             ? "Saving…"
-            : "Import from Excel (.xlsx)"}
+            : "Import Excel"}
         <input
           type="file"
           accept=".xlsx"
@@ -103,7 +104,7 @@ export function ImportSop({
       {status.step === "idle" && status.message && (
         <p
           role="status"
-          className={`text-[13px] ${status.failed ? "text-alert" : "text-soft"}`}
+          className={`text-[13px] ${status.failed ? "text-alert-ink" : "text-soft"}`}
         >
           {status.message}
         </p>
@@ -133,7 +134,7 @@ function Review({
 }) {
   const sop = sheetToSop(sheets[index]);
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border-2 border-brand bg-white p-4 text-sm">
+    <div className="flex flex-col gap-3 rounded-2xl border-2 border-brand bg-card p-4 text-sm">
       <h3 className="font-bold break-words">
         Import {fileName} to {title}?
       </h3>
@@ -167,8 +168,7 @@ function Review({
       </p>
       {current && (
         <p className="rounded-[10px] bg-alert-tint p-3 text-[13px] text-alert-ink">
-          This replaces the current checklist ({current.items.length} tasks),
-          including edits made here. Ticks stay on tasks that did not change.
+          Replaces the current checklist ({current.items.length} tasks).
         </p>
       )}
       <div className="flex gap-2">

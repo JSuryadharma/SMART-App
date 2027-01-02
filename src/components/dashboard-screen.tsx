@@ -40,12 +40,12 @@ function Dashboard({
       total: current?.items.length ?? 0,
       done: current?.done ?? 0,
       missed: groups.reduce((sum, group) => sum + group.missed, 0),
-      pending: (current?.items ?? []).filter((row) => row.state !== "done"),
+      pending: current?.items.find((row) => row.state !== "done"),
     };
   });
   const total = rows.reduce((sum, row) => sum + row.total, 0);
   const done = rows.reduce((sum, row) => sum + row.done, 0);
-  const behind = rows.filter((row) => row.missed > 0);
+  const missed = rows.reduce((sum, row) => sum + row.missed, 0);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -57,25 +57,15 @@ function Dashboard({
         live={live}
       />
       <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-2.5 px-3 pt-3 pb-6">
-        <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-3.5">
-          <div className="flex items-baseline justify-between gap-3">
-            <h1 className="text-[15px] font-bold">All positions · this slot</h1>
+        <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-card p-3.5">
+          <div className="flex items-center gap-2.5">
+            <h1 className="flex-1 text-[15px] font-bold">Everyone</h1>
+            <MissedCount count={missed} />
             <span className="text-[13px] text-soft">
-              {done} of {total} done
+              {done}/{total}
             </span>
           </div>
           <ProgressBar value={percent(done, total)} />
-          {behind.length > 0 && (
-            <p className="flex items-start gap-2 rounded-[10px] bg-alert-tint p-2.5 text-[13px] leading-snug text-alert-ink">
-              <Icon name="warning" className="size-4.5" />
-              <span>
-                Not done in earlier slots:{" "}
-                {behind
-                  .map((row) => `${row.division.name} (${row.missed})`)
-                  .join(", ")}
-              </span>
-            </p>
-          )}
         </section>
 
         <ul className="flex flex-col gap-2.5">
@@ -87,39 +77,30 @@ function Dashboard({
                   show:
                     row.division.id === viewer.id ? undefined : row.division.id,
                 })}
-                className={`flex flex-col gap-2 rounded-2xl border bg-white px-3.5 py-3 ${
+                className={`flex flex-col gap-2 rounded-2xl border bg-card px-3.5 py-3 ${
                   row.missed > 0 ? "border-alert-line" : "border-line"
                 }`}
               >
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-2.5">
                   <span className="min-w-0 flex-1 text-[15px] font-semibold">
                     {row.division.name}
                   </span>
-                  {row.missed > 0 ? (
-                    <Chip tone="alert">{row.missed} missed</Chip>
-                  ) : row.total === 0 ? (
-                    <Chip tone="plain">Nothing now</Chip>
-                  ) : row.done === row.total ? (
-                    <Chip tone="brand">Done</Chip>
+                  <MissedCount count={row.missed} />
+                  {row.total > 0 && row.done === row.total ? (
+                    <span className="text-brand-ink">
+                      <Icon name="check" />
+                      <span className="sr-only">Done</span>
+                    </span>
                   ) : (
-                    <Chip tone="plain">In progress</Chip>
+                    <span className="text-[13px] text-soft">
+                      {row.total === 0 ? "–" : `${row.done}/${row.total}`}
+                    </span>
                   )}
-                  <span className="text-[13px] text-soft">
-                    {row.done}/{row.total}
-                  </span>
                 </span>
                 <ProgressBar value={percent(row.done, row.total)} />
-                {row.pending.slice(0, 2).map(({ item }) => (
-                  <span
-                    key={item.id}
-                    className="block truncate text-[13px] text-soft"
-                  >
-                    ○ {item.text.split("\n")[0]}
-                  </span>
-                ))}
-                {row.pending.length > 2 && (
-                  <span className="text-[13px] text-muted">
-                    +{row.pending.length - 2} more
+                {row.pending && (
+                  <span className="block truncate text-[13px] text-soft">
+                    {row.pending.item.text.split("\n")[0]}
                   </span>
                 )}
               </Link>
@@ -128,12 +109,24 @@ function Dashboard({
         </ul>
         <Link
           href={pageUrl("/history", { ...selection, show: undefined })}
-          className={`${secondaryButton} text-brand`}
+          className={`${secondaryButton} text-brand-ink`}
         >
+          <Icon name="history" />
           Histori
         </Link>
       </main>
       <CoordinatorTabs selection={selection} active="dashboard" />
     </div>
+  );
+}
+
+function MissedCount({ count }: { count: number }) {
+  if (count === 0) return null;
+  return (
+    <Chip tone="alert">
+      <Icon name="warning" className="size-3.5" />
+      {count}
+      <span className="sr-only">missed</span>
+    </Chip>
   );
 }
