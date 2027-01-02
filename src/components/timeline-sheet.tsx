@@ -48,11 +48,8 @@ export function TimelineSheet({
       className="mx-auto mt-auto mb-0 max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[20px] bg-card text-ink backdrop:bg-black/55 open:flex"
     >
       <div className="flex shrink-0 items-center gap-3 border-b border-line py-2 pr-3 pl-5">
-        <h2
-          id="timeline-title"
-          className="flex-1 text-lg font-bold"
-        >
-          Timeline
+        <h2 id="timeline-title" className="flex-1 text-lg font-bold">
+          {movesEveryone ? "Set timeline" : "Timeline"}
         </h2>
         <button
           type="button"
