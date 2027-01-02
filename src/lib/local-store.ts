@@ -8,6 +8,7 @@ import {
   type Unsubscribe,
 } from "./store";
 import type { Catalog, Run, Sop } from "./types";
+import { weeksAgo } from "./week";
 
 const PREFIX = "smart:";
 
@@ -60,6 +61,21 @@ export function createLocalStore(): Store {
       return watch(path, () => onData(readRun(path), "local"));
     },
 
+    async loadHistory(key, since, until) {
+      // Every stored entry of this kind and SOP, by week.
+      function weeks<T>(kind: "run" | "version"): Record<string, T> {
+        const start = `${PREFIX}${kind}/${runId(key, "")}`;
+        return Object.fromEntries(
+          Object.keys(localStorage)
+            .filter((name) => name.startsWith(start))
+            .map((name) => name.slice(start.length))
+            .filter((week) => week >= since && week < until)
+            .map((week) => [week, read<T>(`${kind}/${runId(key, week)}`)!]),
+        );
+      }
+      return { runs: weeks<Run>("run"), versions: weeks<Sop>("version") };
+    },
+
     async setDone(key, week, itemId, isDone) {
       const path = `run/${runId(key, week)}`;
       const run = readRun(path);
@@ -78,7 +94,10 @@ export function createLocalStore(): Store {
     },
     async updateSop(key, change) {
       const path = `sop/${sopId(key)}`;
-      write(path, change(read<Sop>(path)));
+      const saved = read<Sop>(path);
+      const version = `version/${runId(key, weeksAgo(1))}`;
+      if (saved && read(version) === null) write(version, saved);
+      write(path, change(saved));
     },
   };
 }

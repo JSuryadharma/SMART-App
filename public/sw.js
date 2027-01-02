@@ -1,7 +1,7 @@
 // Keeps the app opening when the signal drops: pages come from the network first
 // and fall back to the last copy, build files never change so the copy is used.
 const CACHE = "smart-v1";
-const PAGES = ["/", "/view", "/checklist", "/dashboard"];
+const PAGES = ["/", "/view", "/checklist", "/dashboard", "/history"];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

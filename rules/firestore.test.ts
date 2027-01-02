@@ -84,3 +84,17 @@ it("refuses deleting and listing", async () => {
   await assertFails(deleteDoc(doc(db, SOP)));
   await assertFails(getDocs(collection(db, "sops")));
 });
+
+it("keeps the SOP version of a past week unchanged once saved", async () => {
+  const db = visitor();
+  const version = doc(db, "versions/barat__ibadah-biasa__2026-W51");
+  await assertSucceeds(setDoc(version, EMPTY_SOP));
+  await assertSucceeds(getDocs(collection(db, "versions")));
+  await assertSucceeds(getDocs(collection(db, "runs")));
+  await assertFails(setDoc(version, { ...EMPTY_SOP, items: [1] }));
+  await assertFails(deleteDoc(version));
+  await assertFails(setDoc(doc(db, "versions/utara__x__2026-W51"), EMPTY_SOP));
+  await assertFails(
+    setDoc(doc(db, "versions/barat__ibadah-biasa__2026-W50"), { items: [] }),
+  );
+});

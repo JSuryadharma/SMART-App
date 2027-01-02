@@ -20,17 +20,29 @@ service cloud.firestore {
       allow create, update: if isCatalog();
     }
 
+    function isSop() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['divisions', 'slots', 'items'])
+        && isList(data, 'divisions', 100)
+        && isList(data, 'slots', 200)
+        && isList(data, 'items', 2000);
+    }
+    // "{region}__{service}__{week}", for an SOP that exists.
+    function isWeekOfSop(id) {
+      return id.matches('^[a-z0-9-]+__[a-z0-9-]+__[0-9]{4}-W[0-9]{2}$')
+        && exists(/databases/$(database)/documents/sops/$(id.split('__')[0] + '__' + id.split('__')[1]));
+    }
+
     match /sops/{sopId} {
-      function isSop() {
-        let data = request.resource.data;
-        return data.keys().hasOnly(['divisions', 'slots', 'items'])
-          && isList(data, 'divisions', 100)
-          && isList(data, 'slots', 200)
-          && isList(data, 'items', 2000);
-      }
       allow get: if true;
       allow create, update: if isSop()
         && sopId.matches('^[a-z0-9-]+__[a-z0-9-]+$');
+    }
+
+    // SOP versions that past weeks were run with. Written once, never changed.
+    match /versions/{versionId} {
+      allow read: if true;
+      allow create: if isSop() && isWeekOfSop(versionId);
     }
 
     match /runs/{runId} {
@@ -42,12 +54,8 @@ service cloud.firestore {
           && data.get('done', {}) is map
           && data.get('done', {}).size() <= 2000;
       }
-      function sopExists() {
-        return runId.matches('^[a-z0-9-]+__[a-z0-9-]+__[0-9]{4}-W[0-9]{2}$')
-          && exists(/databases/$(database)/documents/sops/$(runId.split('__')[0] + '__' + runId.split('__')[1]));
-      }
-      allow get: if true;
-      allow create: if isRun() && sopExists();
+      allow read: if true;
+      allow create: if isRun() && isWeekOfSop(runId);
       allow update: if isRun();
     }
   }

@@ -20,7 +20,9 @@ checklist and keeps everything in that browser.
 
 ## Put it online
 
-The live project is set in `.env.production` and `.firebaserc`. In the Firebase
+The app lives at https://gms-smart-app.web.app, a Hosting site in the Firebase
+project `smart-app-6f2f5`. The project is set in `.env.production` and
+`.firebaserc`, the site in `firebase.json`. In the Firebase
 console it needs a Firestore database (production mode).
 
 1. Publish the app and the Firestore rules:
@@ -57,8 +59,13 @@ ticks.
 | `catalog/main`                     | Regions and services           |
 | `sops/{region}__{service}`         | Positions, timeline and tasks  |
 | `runs/{region}__{service}__{week}` | Ticks and the current timeline |
+| `versions/{region}__{service}__{week}` | SOP as it was up to that week |
 
-- Ticks belong to an ISO week in Jakarta time, so every Monday starts unchecked.
+- Ticks belong to a week that runs from Tuesday to Monday in Jakarta time, so the
+  checklist starts unchecked every Tuesday at 00:00. Nothing is erased: earlier
+  weeks stay stored, and the last 26 can be opened under "Histori".
+- The first edit of an SOP in a week saves the version before it, so past weeks
+  keep showing the tasks they were run with.
 - There is no login. Anyone who has the link can read the checklist, tick tasks,
   choose the SC view, and change the SOP in Settings. Keep the Excel file: it is
   the backup if someone changes the SOP by mistake.

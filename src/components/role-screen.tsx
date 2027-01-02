@@ -4,7 +4,7 @@ import Link from "next/link";
 import { badges } from "@/lib/names";
 import { pageUrl } from "@/lib/selection";
 import { useCatalog } from "./store-provider";
-import { BackLink, Icon, PageBody } from "./ui";
+import { BackLink, Icon, PageBody, secondaryButton } from "./ui";
 import { WithSop } from "./with-sop";
 
 export function RoleScreen() {
@@ -75,6 +75,12 @@ export function RoleScreen() {
                 );
               })}
             </ul>
+            <Link
+              href={pageUrl("/history", selection)}
+              className={`${secondaryButton} text-brand`}
+            >
+              Histori
+            </Link>
           </PageBody>
         );
       }}
