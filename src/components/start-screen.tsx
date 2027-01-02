@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { serviceIcon } from "@/lib/icons";
 import { lastSelection, pageUrl, rememberSelection } from "@/lib/selection";
 import type { Named, SopKey } from "@/lib/types";
 import { useCatalog, useSop } from "./store-provider";
-import { Centered, PageBody, primaryButton, SectionTitle } from "./ui";
+import { ThemeToggle } from "./theme-toggle";
+import { Centered, Icon, type IconName, PageBody, primaryButton, SectionTitle } from "./ui";
 
 export function StartScreen() {
   const catalog = useCatalog();
@@ -33,20 +35,22 @@ export function StartScreen() {
 
   return (
     <PageBody>
-      <header className="flex flex-col gap-1.5">
-        <p className="text-[13px] font-semibold tracking-widest text-brand">
-          SMART
-        </p>
-        <h1 className="text-[26px] leading-tight font-bold">
-          Service Ministry checklist
-        </h1>
-        <p className="text-sm text-muted">
-          Pick your region and service to load the right SOP.
-        </p>
+      <header className="flex items-center justify-between">
+        <h1 className="text-[26px] font-bold text-brand-ink">SMART</h1>
+        <div className="flex gap-2">
+          <ThemeToggle />
+          <Link
+            href={pageUrl("/settings", key)}
+            aria-label="Settings"
+            className="flex size-11 items-center justify-center rounded-xl border border-line bg-card text-soft"
+          >
+            <Icon name="settings" />
+          </Link>
+        </div>
       </header>
 
       <section className="flex flex-col gap-2.5">
-        <SectionTitle>1 · Region</SectionTitle>
+        <SectionTitle icon="region">Region</SectionTitle>
         <div className="grid grid-cols-2 gap-2.5">
           {catalog.regions.map((option) => (
             <OptionCard
@@ -55,15 +59,14 @@ export function StartScreen() {
               sopKey={{ ...key, regionId: option.id }}
               selected={option.id === region.id}
               onPick={() => setPicked({ ...key, regionId: option.id })}
-              showPositions
-              className="min-h-22 flex-col items-start justify-start rounded-2xl p-4"
+              icon="region"
             />
           ))}
         </div>
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <SectionTitle>2 · Service</SectionTitle>
+        <SectionTitle icon="calendar">Service</SectionTitle>
         <div className="flex flex-col gap-2">
           {catalog.services.map((option) => (
             <OptionCard
@@ -72,23 +75,14 @@ export function StartScreen() {
               sopKey={{ ...key, serviceId: option.id }}
               selected={option.id === service.id}
               onPick={() => setPicked({ ...key, serviceId: option.id })}
-              className="min-h-13 items-center justify-between rounded-xl px-4 py-2"
+              icon={serviceIcon(option.name)}
             />
           ))}
         </div>
       </section>
 
-      <div className="mt-auto flex flex-col gap-3">
+      <div className="mt-auto flex flex-col">
         <ContinueButton sopKey={key} />
-        <p className="text-center text-xs text-muted">
-          A new week starts every Tuesday ·{" "}
-          <Link
-            href={pageUrl("/settings", key)}
-            className="inline-block py-3 font-semibold text-brand"
-          >
-            Settings
-          </Link>
-        </p>
       </div>
     </PageBody>
   );
@@ -99,15 +93,13 @@ function OptionCard({
   sopKey,
   selected,
   onPick,
-  showPositions = false,
-  className,
+  icon,
 }: {
   option: Named;
   sopKey: SopKey;
   selected: boolean;
   onPick: () => void;
-  showPositions?: boolean;
-  className: string;
+  icon: IconName;
 }) {
   const sop = useSop(sopKey);
   return (
@@ -115,17 +107,15 @@ function OptionCard({
       type="button"
       aria-pressed={selected}
       onClick={onPick}
-      className={`flex gap-1 text-left ${className} ${
+      className={`flex min-h-14 items-center gap-3 rounded-2xl px-4 py-2 text-left ${
         selected
           ? "border-2 border-brand bg-brand-tint"
-          : "border border-line bg-white"
-      }`}
+          : "border border-line bg-card"
+      } ${sop === null ? "text-muted" : ""}`}
     >
-      <span className="font-semibold">{option.name}</span>
-      <span className="text-[13px] text-muted">
-        {sop === null && "No SOP yet"}
-        {sop && showPositions && `${sop.divisions.length} positions`}
-      </span>
+      <Icon name={icon} className={selected ? "text-brand-ink" : "text-muted"} />
+      <span className="min-w-0 flex-1 font-semibold">{option.name}</span>
+      {sop === null && <span className="text-xs">No SOP</span>}
     </button>
   );
 }
@@ -135,7 +125,7 @@ function ContinueButton({ sopKey }: { sopKey: SopKey }) {
   if (!sop) {
     return (
       <button type="button" disabled className={primaryButton}>
-        {sop === null ? "This SOP is not imported yet" : "Loading…"}
+        {sop === null ? "No SOP" : "Loading…"}
       </button>
     );
   }

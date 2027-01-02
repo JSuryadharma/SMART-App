@@ -2,24 +2,58 @@
 
 @theme inline {
   --font-sans: "Inter Variable", system-ui, sans-serif;
+}
 
+/* Light theme. Colours named "-ink" are for text and icons, the others are fills
+   and borders. */
+@theme {
   --color-page: #f4f5f7;
+  --color-card: #ffffff;
   --color-line: #e3e6eb;
+  --color-field: #8b94a1;
   --color-ink: #111827;
   --color-soft: #3a4352;
   --color-muted: #5b6472;
 
   --color-brand: #1f4fd8;
+  --color-brand-ink: #1f4fd8;
   --color-brand-tint: #e8eefc;
   /* Yellow marks the slot the service is in, orange marks missed items. */
   --color-now: #f2c94c;
+  --color-on-now: #3d2800;
   --color-now-tint: #fff6db;
+  --color-now-faint: #fffbeb;
   --color-now-ink: #8a5a00;
   --color-alert: #c2410c;
   --color-alert-line: #f4a47a;
   --color-alert-tint: #ffede3;
   --color-alert-ink: #9a3a0a;
   --color-live: #1f9d55;
+}
+
+/* The theme script in layout.tsx sets data-theme before the page is drawn. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-page: #0f1318;
+  --color-card: #1a2028;
+  --color-line: #2f3844;
+  --color-field: #76818f;
+  --color-ink: #f1f3f6;
+  --color-soft: #c9d0d9;
+  --color-muted: #9ba6b4;
+
+  --color-brand: #2f62ea;
+  --color-brand-ink: #94b4ff;
+  --color-brand-tint: #1c2b50;
+  --color-now-tint: #3a3013;
+  --color-now-faint: #272416;
+  --color-now-ink: #f2cf6b;
+  --color-alert: #cf4a12;
+  --color-alert-line: #8f4a2b;
+  --color-alert-tint: #402217;
+  --color-alert-ink: #ffb592;
+  --color-live: #3ccb7f;
 }
 
 @layer base {
@@ -43,7 +77,7 @@
 
   :focus-visible,
   label:has(input:focus-visible) {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-brand-ink);
     outline-offset: 2px;
   }
 }

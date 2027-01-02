@@ -56,7 +56,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       {error && (
         <div
           role="alert"
-          className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-lg items-center gap-3 rounded-xl bg-ink py-1 pr-1 pl-4 text-sm text-white"
+          className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-lg items-center gap-3 rounded-xl bg-ink py-1 pr-1 pl-4 text-sm text-page"
         >
           <span className="min-w-0 flex-1 py-2 break-words">
             Something went wrong: {error}

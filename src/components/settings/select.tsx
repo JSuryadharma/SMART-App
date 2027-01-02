@@ -17,7 +17,7 @@ export function Select({
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="min-h-12 w-full rounded-xl border border-[#8b94a1] bg-white px-3 text-base text-ink"
+        className="min-h-12 w-full rounded-xl border border-field bg-card px-3 text-base text-ink"
       >
         {options.map((option) => (
           <option key={option.id} value={option.id}>

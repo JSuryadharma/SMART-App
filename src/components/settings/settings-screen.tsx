@@ -9,6 +9,7 @@ import { useCatalog, useStore } from "../store-provider";
 import {
   BackLink,
   Centered,
+  type IconName,
   PageBody,
   SectionTitle,
 } from "../ui";
@@ -26,7 +27,7 @@ export function SettingsScreen() {
       </div>
       {store.localOnly && (
         <p className="rounded-xl bg-now-tint p-3.5 text-[13px] text-now-ink">
-          Firebase is not set up yet. Changes are kept on this device only.
+          Saved on this device only.
         </p>
       )}
       <Editors />
@@ -43,12 +44,14 @@ function Editors() {
       <NamedSection
         catalog={catalog}
         part="regions"
+        icon="region"
         title="Regions"
         noun="region"
       />
       <NamedSection
         catalog={catalog}
         part="services"
+        icon="calendar"
         title="Services"
         noun="service"
       />
@@ -67,7 +70,7 @@ function ChecklistSection({ catalog }: { catalog: Catalog }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <SectionTitle>Checklist</SectionTitle>
+      <SectionTitle icon="tasks">Checklist</SectionTitle>
       {region && service ? (
         <>
           <div className="grid grid-cols-2 gap-2.5">
@@ -102,11 +105,13 @@ function ChecklistSection({ catalog }: { catalog: Catalog }) {
 function NamedSection({
   catalog,
   part,
+  icon,
   title,
   noun,
 }: {
   catalog: Catalog;
   part: keyof Catalog;
+  icon: IconName;
   title: string;
   noun: string;
 }) {
@@ -116,12 +121,12 @@ function NamedSection({
   };
   return (
     <section className="flex flex-col gap-3">
-      <SectionTitle>{title}</SectionTitle>
+      <SectionTitle icon={icon}>{title}</SectionTitle>
       <EditableList
         entries={catalog[part]}
         fields={[{ key: "name", label: "Name" }]}
         noun={noun}
-        deleteNote={`This ${noun} disappears from the start screen. Its checklists are kept and come back if you add the same name again.`}
+        deleteNote={`Hides this ${noun}. Add the same name to bring it back.`}
         onAdd={({ name }) => change((list) => addNamed(list, name))}
         onSave={(id, values) => change((list) => replaceById(list, id, values))}
         onMove={(id, step) => change((list) => moveById(list, id, step))}

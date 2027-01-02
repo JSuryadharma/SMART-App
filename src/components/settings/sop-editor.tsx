@@ -13,14 +13,15 @@ import {
 import { newId } from "@/lib/names";
 import type { Sop, SopKey } from "@/lib/types";
 import { useSop, useStore } from "../store-provider";
+import { Icon } from "../ui";
 import { EditableList } from "./editable-list";
 import { ImportSop } from "./import-sop";
 import { Select } from "./select";
 
 const TABS = [
-  { id: "tasks", label: "Tasks" },
-  { id: "divisions", label: "Positions" },
-  { id: "slots", label: "Timeline" },
+  { id: "tasks", label: "Tasks", icon: "tasks" },
+  { id: "divisions", label: "Positions", icon: "people" },
+  { id: "slots", label: "Timeline", icon: "timeline" },
 ] as const;
 
 type Change = (edit: (sop: Sop) => Sop) => void;
@@ -42,14 +43,15 @@ export function SopEditor({ sopKey, title }: { sopKey: SopKey; title: string }) 
     <>
       <ImportSop sopKey={sopKey} title={title} current={sop} />
       <div className="grid grid-cols-3 gap-1 rounded-xl bg-line p-1">
-        {TABS.map(({ id, label }) => (
+        {TABS.map(({ id, label, icon }) => (
           <button
             key={id}
             type="button"
             aria-pressed={id === tab}
             onClick={() => setTab(id)}
-            className="min-h-11 rounded-[10px] text-sm font-semibold text-soft aria-pressed:bg-white aria-pressed:text-ink"
+            className="flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-[10px] text-xs font-semibold text-soft aria-pressed:bg-card aria-pressed:text-ink"
           >
+            <Icon name={icon} />
             {label}
           </button>
         ))}
@@ -73,7 +75,7 @@ function Tasks({ sop, change }: { sop: Sop; change: Change }) {
   if (!division || !slot) {
     return (
       <p className="text-sm text-muted">
-        Import an Excel file, or add positions and a timeline first.
+        No positions or timeline yet
       </p>
     );
   }
@@ -103,7 +105,7 @@ function Tasks({ sop, change }: { sop: Sop; change: Change }) {
         entries={sop.items.filter(isShown)}
         fields={[{ key: "text", label: "Task", multiline: true }]}
         noun="task"
-        deleteNote="This task is removed from the checklist for good."
+        deleteNote="Delete this task?"
         onAdd={({ text }) =>
           change((saved) => addItem(saved, division.id, slot.id, text))
         }
@@ -135,7 +137,7 @@ function Divisions({ sop, change }: { sop: Sop; change: Change }) {
         entries={sop.divisions}
         fields={[{ key: "name", label: "Position name" }]}
         noun="position"
-        deleteNote="This position and all of its tasks are removed for good."
+        deleteNote="Also deletes all of its tasks."
         onAdd={({ name }) =>
           change((saved) => ({
             ...saved,
@@ -161,7 +163,7 @@ function Divisions({ sop, change }: { sop: Sop; change: Change }) {
       />
       {sop.divisions.length > 0 && (
         <Select
-          label="Service coordinator (sees everyone, moves the timeline)"
+          label="Service coordinator"
           value={coordinator?.id ?? ""}
           options={[{ id: "", name: "Nobody" }, ...sop.divisions]}
           onChange={(id) =>
@@ -189,7 +191,7 @@ function Slots({ sop, change }: { sop: Sop; change: Change }) {
         { key: "group", label: "Heading, e.g. D-Day", optional: true },
       ]}
       noun="timeline"
-      deleteNote="This timeline and every position's tasks in it are removed for good."
+      deleteNote="Also deletes every position's tasks in it."
       onAdd={(values) =>
         change((saved) => ({
           ...saved,
