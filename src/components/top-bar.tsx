@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { slotName } from "@/lib/names";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Connection } from "@/lib/store";
 import type { Division, Slot, Sop } from "@/lib/types";
@@ -89,16 +90,22 @@ export function TopBar({
             >
               <Icon name="timeline" className="size-5 text-now-ink" />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[11px] font-semibold tracking-wide text-now-ink uppercase">
-                  {live.peeking ? "Peeking" : "Now"} ·{" "}
-                  {live.index + 1} of {sop.slots.length}
+                <span className="text-xs font-semibold text-now-ink">
+                  {viewer.coordinator
+                    ? "Set timeline"
+                    : live.peeking
+                      ? "Peeking"
+                      : "Now"}{" "}
+                  · {live.index + 1} of {sop.slots.length}
                 </span>
                 <span className="truncate text-[15px] font-semibold">
-                  {[slot.label, slot.sub].filter(Boolean).join(" · ")}
+                  {slotName(slot)}
                 </span>
               </span>
               <Icon name="down" className="size-5 text-now-ink" />
-              <span className="sr-only">Open timeline</span>
+              {!viewer.coordinator && (
+                <span className="sr-only">Open timeline</span>
+              )}
             </button>
             {viewer.coordinator && (
               <StepButton

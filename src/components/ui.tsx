@@ -116,3 +116,29 @@ export function Chip({
     </span>
   );
 }
+
+/** "1 of 3 completed", with a check once everything is. */
+export function Completed({ done, total }: { done: number; total: number }) {
+  const complete = total > 0 && done === total;
+  return (
+    <span
+      className={`flex shrink-0 items-center gap-1 text-[13px] font-normal ${
+        complete ? "text-brand-ink" : "text-soft"
+      }`}
+    >
+      {complete && <Icon name="check" className="size-4" />}
+      {total === 0 ? "No tasks" : `${done} of ${total} completed`}
+    </span>
+  );
+}
+
+/** How many tasks were left undone in one slot that has passed. */
+export function MissedChip({ count }: { count: number }) {
+  if (count === 0) return null;
+  return (
+    <Chip tone="alert">
+      <Icon name="warning" className="size-3.5" />
+      {count} missed
+    </Chip>
+  );
+}

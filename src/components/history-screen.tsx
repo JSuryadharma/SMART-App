@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { countDone, sopInWeek, type History } from "@/lib/history";
+import { slotName } from "@/lib/names";
 import { percent } from "@/lib/progress";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Run, Sop } from "@/lib/types";
 import { weekLabel } from "@/lib/week";
 import { useHistory, useWeek } from "./store-provider";
-import { BackLink, Icon, PageBody, ProgressBar } from "./ui";
+import { BackLink, Completed, Icon, PageBody, ProgressBar } from "./ui";
 import { WithSop } from "./with-sop";
 
 export function HistoryScreen() {
@@ -82,12 +83,10 @@ function WeekList({
                   <span className="flex-1 font-semibold">
                     {weekLabel(week)}
                   </span>
-                  <span className="text-[13px] text-soft">
-                    {done}/{total}
-                  </span>
                   <Icon name="forward" className="size-4.5 text-muted" />
                 </span>
                 <ProgressBar value={percent(done, total)} />
+                <Completed done={done} total={total} />
               </Link>
             </li>
           );
@@ -102,10 +101,8 @@ function WeekDetail({ run, sop }: { run: Run; sop: Sop }) {
   return (
     <>
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-soft">
-          {done}/{total}
-        </p>
         <ProgressBar value={percent(done, total)} />
+        <Completed done={done} total={total} />
       </div>
       <div className="flex flex-col gap-2.5">
         {sop.divisions.map((division) => (
@@ -135,9 +132,9 @@ function DivisionHistory({
   return (
     <details className="group rounded-2xl border border-line bg-card">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-2 px-4 py-2 [&::-webkit-details-marker]:hidden">
-        <span className="flex-1 font-semibold">{division.name}</span>
-        <span className="text-[13px] text-soft">
-          {done}/{total}
+        <span className="flex flex-1 flex-col gap-0.5 font-semibold">
+          {division.name}
+          <Completed done={done} total={total} />
         </span>
         <Icon
           name="down"
@@ -151,7 +148,7 @@ function DivisionHistory({
           return (
             <section key={slot.id} className="flex flex-col gap-2">
               <h2 className="text-[13px] font-semibold text-muted">
-                {[slot.label, slot.sub].filter(Boolean).join(" · ")}
+                {slotName(slot)}
               </h2>
               <ul className="flex flex-col gap-2">
                 {items.map((item) => (

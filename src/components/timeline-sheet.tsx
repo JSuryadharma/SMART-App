@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { countDone } from "@/lib/history";
 import type { Division, Slot, Sop } from "@/lib/types";
-import { Chip, Icon, primaryButton } from "./ui";
+import { Chip, Completed, MissedChip, primaryButton } from "./ui";
 import type { LiveSlot } from "./use-live-slot";
 
 export function TimelineSheet({
@@ -48,11 +48,8 @@ export function TimelineSheet({
       className="mx-auto mt-auto mb-0 max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-[20px] bg-card text-ink backdrop:bg-black/55 open:flex"
     >
       <div className="flex shrink-0 items-center gap-3 border-b border-line py-2 pr-3 pl-5">
-        <h2
-          id="timeline-title"
-          className="flex-1 text-lg font-bold"
-        >
-          Timeline
+        <h2 id="timeline-title" className="flex-1 text-lg font-bold">
+          {movesEveryone ? "Set timeline" : "Timeline"}
         </h2>
         <button
           type="button"
@@ -125,7 +122,6 @@ function SlotOption({
   picked: boolean;
   onPick: () => void;
 }) {
-  const complete = total > 0 && done === total;
   const missed = past ? total - done : 0;
   return (
     <label
@@ -151,28 +147,10 @@ function SlotOption({
           {slot.label}
         </span>
         {slot.sub && <span className="text-xs text-muted">{slot.sub}</span>}
+        <Completed done={done} total={total} />
       </span>
       {isLive && <Chip tone="now">Now</Chip>}
-      {missed > 0 && (
-        <Chip tone="alert">
-          <Icon name="warning" className="size-3.5" />
-          {missed}
-          <span className="sr-only">missed</span>
-        </Chip>
-      )}
-      {complete ? (
-        <span className="text-brand-ink">
-          <Icon name="check" />
-          <span className="sr-only">All done</span>
-        </span>
-      ) : (
-        missed === 0 &&
-        total > 0 && (
-          <span className="shrink-0 text-xs text-muted">
-            {done}/{total}
-          </span>
-        )
-      )}
+      <MissedChip count={missed} />
     </label>
   );
 }

@@ -1,14 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { divisionGroups, percent } from "@/lib/progress";
+import { slotName } from "@/lib/names";
+import { divisionGroups, percent, type SlotGroup } from "@/lib/progress";
 import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Sop } from "@/lib/types";
 import { CoordinatorTabs } from "./coordinator-tabs";
 import { TopBar } from "./top-bar";
-import { Centered, Chip, Icon, ProgressBar, secondaryButton } from "./ui";
+import {
+  Centered,
+  Completed,
+  Icon,
+  MissedChip,
+  ProgressBar,
+  secondaryButton,
+} from "./ui";
 import { useLiveSlot } from "./use-live-slot";
 import { WithViewer } from "./with-sop";
+
+const MISSED_SLOTS = 3;
 
 export function DashboardScreen() {
   return (
@@ -39,13 +49,12 @@ function Dashboard({
       division,
       total: current?.items.length ?? 0,
       done: current?.done ?? 0,
-      missed: groups.reduce((sum, group) => sum + group.missed, 0),
+      missed: groups.filter((group) => group.missed > 0).reverse(),
       pending: current?.items.find((row) => row.state !== "done"),
     };
   });
   const total = rows.reduce((sum, row) => sum + row.total, 0);
   const done = rows.reduce((sum, row) => sum + row.done, 0);
-  const missed = rows.reduce((sum, row) => sum + row.missed, 0);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -58,14 +67,9 @@ function Dashboard({
       />
       <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-2.5 px-3 pt-3 pb-6">
         <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-card p-3.5">
-          <div className="flex items-center gap-2.5">
-            <h1 className="flex-1 text-[15px] font-bold">Everyone</h1>
-            <MissedCount count={missed} />
-            <span className="text-[13px] text-soft">
-              {done}/{total}
-            </span>
-          </div>
+          <h1 className="text-[15px] font-bold">Everyone</h1>
           <ProgressBar value={percent(done, total)} />
+          <Completed done={done} total={total} />
         </section>
 
         <ul className="flex flex-col gap-2.5">
@@ -78,31 +82,20 @@ function Dashboard({
                     row.division.id === viewer.id ? undefined : row.division.id,
                 })}
                 className={`flex flex-col gap-2 rounded-2xl border bg-card px-3.5 py-3 ${
-                  row.missed > 0 ? "border-alert-line" : "border-line"
+                  row.missed.length > 0 ? "border-alert-line" : "border-line"
                 }`}
               >
-                <span className="flex items-center gap-2.5">
-                  <span className="min-w-0 flex-1 text-[15px] font-semibold">
-                    {row.division.name}
-                  </span>
-                  <MissedCount count={row.missed} />
-                  {row.total > 0 && row.done === row.total ? (
-                    <span className="text-brand-ink">
-                      <Icon name="check" />
-                      <span className="sr-only">Done</span>
-                    </span>
-                  ) : (
-                    <span className="text-[13px] text-soft">
-                      {row.total === 0 ? "–" : `${row.done}/${row.total}`}
-                    </span>
-                  )}
+                <span className="text-[15px] font-semibold">
+                  {row.division.name}
                 </span>
                 <ProgressBar value={percent(row.done, row.total)} />
+                <Completed done={row.done} total={row.total} />
                 {row.pending && (
                   <span className="block truncate text-[13px] text-soft">
                     {row.pending.item.text.split("\n")[0]}
                   </span>
                 )}
+                {row.missed.length > 0 && <MissedSlots groups={row.missed} />}
               </Link>
             </li>
           ))}
@@ -120,13 +113,24 @@ function Dashboard({
   );
 }
 
-function MissedCount({ count }: { count: number }) {
-  if (count === 0) return null;
+/** The latest slots this position left tasks undone in, newest first. */
+function MissedSlots({ groups }: { groups: SlotGroup[] }) {
+  const hidden = groups.length - MISSED_SLOTS;
   return (
-    <Chip tone="alert">
-      <Icon name="warning" className="size-3.5" />
-      {count}
-      <span className="sr-only">missed</span>
-    </Chip>
+    <span className="flex flex-col gap-1.5 border-t border-line pt-2">
+      {groups.slice(0, MISSED_SLOTS).map(({ slot, missed }) => (
+        <span key={slot.id} className="flex items-center gap-2">
+          <span className="min-w-0 flex-1 truncate text-[13px] text-soft">
+            {slotName(slot)}
+          </span>
+          <MissedChip count={missed} />
+        </span>
+      ))}
+      {hidden > 0 && (
+        <span className="text-xs text-muted">
+          +{hidden} earlier {hidden === 1 ? "timeline" : "timelines"}
+        </span>
+      )}
+    </span>
   );
 }
