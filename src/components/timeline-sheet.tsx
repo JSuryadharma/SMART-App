@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { countDone } from "@/lib/history";
 import type { Division, Slot, Sop } from "@/lib/types";
-import { Chip, Icon, primaryButton } from "./ui";
+import { Chip, Completed, Icon, primaryButton } from "./ui";
 import type { LiveSlot } from "./use-live-slot";
 
 export function TimelineSheet({
@@ -122,7 +122,6 @@ function SlotOption({
   picked: boolean;
   onPick: () => void;
 }) {
-  const complete = total > 0 && done === total;
   const missed = past ? total - done : 0;
   return (
     <label
@@ -148,6 +147,7 @@ function SlotOption({
           {slot.label}
         </span>
         {slot.sub && <span className="text-xs text-muted">{slot.sub}</span>}
+        <Completed done={done} total={total} />
       </span>
       {isLive && <Chip tone="now">Now</Chip>}
       {missed > 0 && (
@@ -156,19 +156,6 @@ function SlotOption({
           {missed}
           <span className="sr-only">missed</span>
         </Chip>
-      )}
-      {complete ? (
-        <span className="text-brand-ink">
-          <Icon name="check" />
-          <span className="sr-only">All done</span>
-        </span>
-      ) : (
-        missed === 0 &&
-        total > 0 && (
-          <span className="shrink-0 text-xs text-muted">
-            {done}/{total}
-          </span>
-        )
       )}
     </label>
   );

@@ -6,7 +6,14 @@ import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Sop } from "@/lib/types";
 import { CoordinatorTabs } from "./coordinator-tabs";
 import { TopBar } from "./top-bar";
-import { Centered, Chip, Icon, ProgressBar, secondaryButton } from "./ui";
+import {
+  Centered,
+  Chip,
+  Completed,
+  Icon,
+  ProgressBar,
+  secondaryButton,
+} from "./ui";
 import { useLiveSlot } from "./use-live-slot";
 import { WithViewer } from "./with-sop";
 
@@ -61,11 +68,9 @@ function Dashboard({
           <div className="flex items-center gap-2.5">
             <h1 className="flex-1 text-[15px] font-bold">Everyone</h1>
             <MissedCount count={missed} />
-            <span className="text-[13px] text-soft">
-              {done}/{total}
-            </span>
           </div>
           <ProgressBar value={percent(done, total)} />
+          <Completed done={done} total={total} />
         </section>
 
         <ul className="flex flex-col gap-2.5">
@@ -86,18 +91,9 @@ function Dashboard({
                     {row.division.name}
                   </span>
                   <MissedCount count={row.missed} />
-                  {row.total > 0 && row.done === row.total ? (
-                    <span className="text-brand-ink">
-                      <Icon name="check" />
-                      <span className="sr-only">Done</span>
-                    </span>
-                  ) : (
-                    <span className="text-[13px] text-soft">
-                      {row.total === 0 ? "–" : `${row.done}/${row.total}`}
-                    </span>
-                  )}
                 </span>
                 <ProgressBar value={percent(row.done, row.total)} />
+                <Completed done={row.done} total={row.total} />
                 {row.pending && (
                   <span className="block truncate text-[13px] text-soft">
                     {row.pending.item.text.split("\n")[0]}

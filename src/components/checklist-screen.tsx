@@ -11,7 +11,7 @@ import type { Selection } from "@/lib/selection";
 import type { Division, Item, Sop } from "@/lib/types";
 import { CoordinatorTabs } from "./coordinator-tabs";
 import { TopBar } from "./top-bar";
-import { Centered, Chip, Icon, ProgressBar } from "./ui";
+import { Centered, Chip, Completed, Icon, ProgressBar } from "./ui";
 import { useLiveSlot } from "./use-live-slot";
 import { WithViewer } from "./with-sop";
 
@@ -98,9 +98,7 @@ function Checklist({
         )}
         <div className="flex items-center gap-3">
           <ProgressBar value={percent(done, total)} />
-          <span className="shrink-0 text-xs text-soft">
-            {total === 0 ? "–" : `${done}/${total}`}
-          </span>
+          <Completed done={done} total={total} />
         </div>
       </TopBar>
 
@@ -139,7 +137,7 @@ function SlotCard({
   const { slot, status, items, done, missed } = group;
   const [expanded, setExpanded] = useState(false);
   const finished = status === "past" && missed === 0;
-  const count = `${done}/${items.length}`;
+  const count = <Completed done={done} total={items.length} />;
 
   const border =
     status === "current"
@@ -161,11 +159,10 @@ function SlotCard({
             onClick={() => setExpanded(!expanded)}
             className="flex min-h-12 w-full items-center gap-2.5 px-3.5 py-2 text-left text-muted"
           >
-            <Icon name="check" className="size-4.5 text-brand-ink" />
-            <span className="flex-1 text-sm">
+            <span className="flex flex-1 flex-col gap-0.5 text-sm">
               {[slot.label, slot.sub].filter(Boolean).join(" · ")}
+              {count}
             </span>
-            <span className="text-xs">{count}</span>
             <Icon name={expanded ? "up" : "down"} className="size-4" />
           </button>
         </h2>
@@ -176,10 +173,10 @@ function SlotCard({
             {slot.sub && (
               <span className="text-xs font-normal text-muted">{slot.sub}</span>
             )}
+            {count}
           </h2>
           {status === "current" && <Chip tone="now">Now</Chip>}
           {missed > 0 && <Chip tone="alert">{missed} missed</Chip>}
-          <span className="pt-0.5 text-xs text-muted">{count}</span>
         </div>
       )}
       {(!finished || expanded) && (
