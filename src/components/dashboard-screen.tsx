@@ -7,14 +7,7 @@ import { pageUrl, type Selection } from "@/lib/selection";
 import type { Division, Sop } from "@/lib/types";
 import { CoordinatorTabs } from "./coordinator-tabs";
 import { TopBar } from "./top-bar";
-import {
-  Centered,
-  Completed,
-  Icon,
-  MissedChip,
-  ProgressBar,
-  secondaryButton,
-} from "./ui";
+import { Centered, Completed, MissedChip, ProgressBar } from "./ui";
 import { useLiveSlot } from "./use-live-slot";
 import { WithViewer } from "./with-sop";
 
@@ -100,13 +93,6 @@ function Dashboard({
             </li>
           ))}
         </ul>
-        <Link
-          href={pageUrl("/history", { ...selection, show: undefined })}
-          className={`${secondaryButton} text-brand-ink`}
-        >
-          <Icon name="history" />
-          Histori
-        </Link>
       </main>
       <CoordinatorTabs selection={selection} active="dashboard" />
     </div>

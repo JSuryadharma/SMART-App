@@ -30,10 +30,7 @@ function HistoryPage({ selection, sop }: { selection: Selection; sop: Sop }) {
         {week ? (
           <BackLink href={pageUrl("/history", list)} label="Back to all weeks" />
         ) : (
-          <BackLink
-            href={pageUrl(selection.as ? "/dashboard" : "/view", list)}
-            label="Back"
-          />
+          <BackLink href={pageUrl("/view", list)} label="Back" />
         )}
         <h1 className="text-[22px] font-bold">
           {week ? weekLabel(week) : "Histori"}
